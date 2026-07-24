@@ -12,177 +12,316 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --tile: #E7EFEC;
-    --card: #FCFEFD;
+    --tile: #E4EDEA;
+    --tile-hi: #F3F8F6;
+    --card: #FFFFFF;
     --ink: #15303A;
-    --juca: #F0A62E;
+    --juca: #A9690A;
     --star: #2F8FA6;
-    --alerta: #C7455C;
-    --hair: rgba(21, 48, 58, .12);
+    --alerta: #C2415A;
+    --hair: rgba(21, 48, 58, .10);
     --display: "Bricolage Grotesque", "Segoe UI", -apple-system, sans-serif;
     --body: "Instrument Sans", -apple-system, "Segoe UI", sans-serif;
+
+    /* Sombra em duas camadas: contato curto + difusão longa. */
+    --lift: 0 1px 2px rgba(21, 48, 58, .05), 0 14px 30px -20px rgba(21, 48, 58, .45);
+    --lift-hi: 0 2px 4px rgba(21, 48, 58, .07), 0 26px 46px -24px rgba(21, 48, 58, .55);
+    --inset: inset 0 1px 0 rgba(255, 255, 255, .9);
   }
 
   * { box-sizing: border-box; }
 
+  html { -webkit-text-size-adjust: 100%; }
+
   body {
     margin: 0;
-    background: var(--tile);
+    min-height: 100vh;
+    background:
+      radial-gradient(115% 70% at 50% -12%, var(--tile-hi) 0%, transparent 62%),
+      var(--tile);
     color: var(--ink);
     font: 400 1rem/1.5 var(--body);
-    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .page {
     max-width: 32rem;
     margin: 0 auto;
-    padding: 1.5rem 1.1rem 3rem;
+    padding: 2rem 1.15rem 3.5rem;
   }
 
   /* ---------- topo: o gato que relaxa ---------- */
 
-  .hero { text-align: center; margin-bottom: 1.5rem; }
+  .hero { text-align: center; margin-bottom: 1.75rem; }
 
-  .cat { display: block; width: 11rem; height: auto; margin: 0 auto .35rem; }
-  .cat .pose { opacity: 0; transition: opacity .5s ease; }
+  .cat {
+    display: block;
+    width: 10.5rem;
+    height: auto;
+    margin: 0 auto .5rem;
+    filter: drop-shadow(0 12px 16px rgba(21, 48, 58, .16));
+    transition: filter .6s ease;
+  }
+  .cat[data-pose="2"] { filter: drop-shadow(0 10px 26px rgba(47, 143, 166, .32)); }
+  .cat .pose { opacity: 0; transition: opacity .45s ease; }
   .cat[data-pose="0"] .pose-0,
   .cat[data-pose="1"] .pose-1,
   .cat[data-pose="2"] .pose-2 { opacity: 1; }
-  .cat .eye { fill: var(--tile); }
-  .cat .line { fill: none; stroke: var(--tile); stroke-width: 2.4; stroke-linecap: round; }
+  .cat .eye { fill: var(--tile-hi); }
+  .cat .line { fill: none; stroke: var(--tile-hi); stroke-width: 2.4; stroke-linecap: round; }
   .cat .tail { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
   .cat .zzz { font: 800 15px var(--display); fill: var(--star); }
 
   h1 {
-    font: 800 1.9rem/1.1 var(--display);
-    letter-spacing: -.02em;
-    margin: 0 0 .1rem;
+    font: 800 2.15rem/1.05 var(--display);
+    letter-spacing: -.025em;
+    margin: 0;
   }
 
-  .date { font-size: .95rem; opacity: .65; margin: 0; }
-
-  .progress {
-    font: 600 1rem/1.4 var(--body);
-    margin: .9rem 0 0;
+  .date {
+    font-size: .9rem;
+    letter-spacing: .01em;
+    opacity: .6;
+    margin: .3rem 0 0;
   }
+
+  /* trilha de progresso: um traço por tarefa, não uma barra genérica */
+  .rail {
+    display: flex;
+    gap: .28rem;
+    justify-content: center;
+    margin: 1.15rem 0 .7rem;
+  }
+  .rail i {
+    display: block;
+    width: 1.5rem;
+    height: .3rem;
+    border-radius: 1rem;
+    background: rgba(21, 48, 58, .13);
+    box-shadow: var(--inset);
+    transition: background .35s ease, transform .35s ease;
+  }
+  .rail i.on {
+    background: var(--star);
+    transform: scaleY(1.15);
+  }
+
+  .progress { font: 600 1.05rem/1.4 var(--body); margin: 0; }
   .progress b { font-variant-numeric: tabular-nums; }
 
-  .mood { font-size: .9rem; opacity: .6; margin: .1rem 0 0; font-style: italic; }
+  .mood {
+    font-size: .88rem;
+    font-style: italic;
+    opacity: .58;
+    margin: .2rem 0 0;
+  }
 
   /* ---------- grupos ---------- */
 
   .group {
+    position: relative;
     background: var(--card);
-    border-radius: 1.1rem;
-    padding: .35rem 1rem 1rem;
-    margin-bottom: 1rem;
-    box-shadow: 0 1px 0 var(--hair);
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 1.25rem;
+    padding: .4rem 1.15rem 1.1rem;
+    margin-bottom: 1.05rem;
+    box-shadow: var(--lift);
+    transition: box-shadow .3s ease, transform .3s ease;
+    animation: rise .55s cubic-bezier(.2, .75, .3, 1) backwards;
+    animation-delay: calc(var(--i) * 65ms);
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover {
+      box-shadow: var(--lift-hi);
+      transform: translateY(-2px);
+    }
   }
 
   .group > h2 {
-    font: 600 .72rem/1 var(--body);
-    letter-spacing: .14em;
+    font: 600 .7rem/1 var(--body);
+    letter-spacing: .15em;
     text-transform: uppercase;
-    color: var(--who, var(--ink));
-    margin: 1rem 0 .35rem;
+    color: var(--accent);
+    margin: 1.1rem 0 .3rem;
     display: flex;
     align-items: center;
-    gap: .5rem;
+    gap: .55rem;
   }
   .group > h2::before {
     content: "";
-    width: .22rem;
-    height: 1rem;
+    width: .2rem;
+    height: 1.05rem;
     border-radius: 1rem;
     background: currentColor;
   }
 
-  .group--juca { --who: #A96A05; }
-  .group--star { --who: var(--star); }
+  .group { --accent: var(--star); }
+  .group--juca { --accent: var(--juca); }
 
   .group--exit {
-    border: 2px solid var(--alerta);
-    background: #FDF4F5;
-    --who: var(--alerta);
+    --accent: var(--alerta);
+    background: linear-gradient(180deg, #FEF7F8, #FFFFFF 70%);
+    border-color: rgba(194, 65, 90, .35);
+    box-shadow: 0 1px 2px rgba(194, 65, 90, .08), 0 16px 34px -20px rgba(194, 65, 90, .5);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .group--exit:hover {
+      box-shadow: 0 2px 5px rgba(194, 65, 90, .1), 0 26px 46px -22px rgba(194, 65, 90, .6);
+    }
   }
 
   /* ---------- itens ---------- */
 
   ul { list-style: none; margin: 0; padding: 0; }
 
-  li + li { border-top: 1px solid var(--hair); }
+  li { border-radius: .7rem; transition: background .2s ease; }
+  li + li { box-shadow: 0 -1px 0 var(--hair); }
 
   li label,
   .treat {
     display: flex;
     align-items: flex-start;
-    gap: .8rem;
+    gap: .85rem;
     min-height: 3rem;
-    padding: .7rem 0;
+    padding: .75rem .1rem;
     cursor: pointer;
   }
 
-  li input[type="checkbox"] {
-    flex: none;
-    width: 1.5rem;
-    height: 1.5rem;
-    margin: 0;
-    accent-color: var(--star);
+  @media (hover: hover) and (pointer: fine) {
+    li:has(label):hover { background: rgba(21, 48, 58, .03); }
   }
+  li label:active { transform: scale(.995); }
+
+  /* checkbox nativo, vestido: tick em SVG, sem div fingindo ser input */
+  li input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    flex: none;
+    width: 1.55rem;
+    height: 1.55rem;
+    margin: .05rem 0 0;
+    border: 1.5px solid rgba(21, 48, 58, .22);
+    border-radius: .55rem;
+    background: #fff;
+    box-shadow: inset 0 1px 2px rgba(21, 48, 58, .07);
+    cursor: pointer;
+    transition: background .22s ease, border-color .22s ease, box-shadow .22s ease, transform .12s ease;
+  }
+  li input[type="checkbox"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(.5);
+    background: center / .95rem no-repeat
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.8l4.6 4.6L19 7'/></svg>");
+    transition: opacity .18s ease, transform .22s cubic-bezier(.2, 1.5, .4, 1);
+  }
+  li input[type="checkbox"]:checked {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 4px 10px -4px color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+  li input[type="checkbox"]:checked::after { opacity: 1; transform: scale(1); }
+  li input[type="checkbox"]:active { transform: scale(.9); }
 
   .txt { display: block; }
-  .name { display: block; font-weight: 500; }
-  .note { display: block; font-size: .84rem; opacity: .62; margin-top: .15rem; }
+  .name {
+    display: block;
+    font-weight: 500;
+    letter-spacing: -.005em;
+    transition: opacity .25s ease;
+  }
+  .note {
+    display: block;
+    font-size: .85rem;
+    line-height: 1.45;
+    opacity: .6;
+    margin-top: .2rem;
+  }
 
-  li.is-done .name { text-decoration: line-through; }
-  li.is-done .txt { opacity: .45; }
+  li.is-done .name { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  li.is-done .txt { opacity: .42; }
 
-  :focus-visible { outline: 3px solid var(--star); outline-offset: 3px; }
+  :focus-visible { outline: 2.5px solid var(--accent, var(--star)); outline-offset: 3px; }
 
-  /* ---------- contador de treats ---------- */
+  /* ---------- petiscos: cota da estadia, não tarefa do dia ---------- */
+
+  .group--treat {
+    --accent: var(--juca);
+    background: linear-gradient(180deg, #FFFBF3, #FFFFFF 72%);
+    border-color: rgba(169, 105, 10, .22);
+    box-shadow: 0 1px 2px rgba(169, 105, 10, .07), 0 16px 34px -22px rgba(169, 105, 10, .45);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .group--treat:hover {
+      box-shadow: 0 2px 5px rgba(169, 105, 10, .09), 0 26px 46px -24px rgba(169, 105, 10, .55);
+    }
+  }
+
+  .treat-left {
+    font: 600 .82rem/1.4 var(--body);
+    color: var(--juca);
+    margin: .1rem 0 0;
+    padding-top: .7rem;
+    box-shadow: 0 -1px 0 rgba(169, 105, 10, .14);
+  }
+  .group--treat.is-spent { --accent: var(--alerta); }
+  .group--treat.is-spent .treat-left { color: var(--alerta); }
+  .group--treat.is-spent .name { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .group--treat.is-spent .txt { opacity: .45; }
 
   .treat { cursor: default; }
   .treat .txt { flex: 1; }
+  .note b { font-weight: 600; opacity: .95; }
 
-  .count {
-    flex: none;
-    display: flex;
-    align-items: center;
-    gap: .4rem;
-  }
+  .count { flex: none; display: flex; align-items: center; gap: .3rem; }
 
-  .count button {
+  .count .add {
     font: 600 1rem var(--body);
-    color: var(--ink);
-    background: var(--tile);
-    border: 1px solid var(--hair);
-    border-radius: .7rem;
-    min-width: 3.4rem;
-    min-height: 2.75rem;
-    cursor: pointer;
     font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    background: linear-gradient(180deg, #fff, #F2F7F5);
+    border: 1px solid rgba(21, 48, 58, .16);
+    border-radius: .8rem;
+    min-width: 3.6rem;
+    min-height: 2.85rem;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(21, 48, 58, .06), var(--inset);
+    transition: transform .12s ease, box-shadow .2s ease, opacity .2s ease;
   }
-  .count button:disabled { opacity: .5; cursor: default; }
+  .count .add:active { transform: scale(.94); box-shadow: inset 0 2px 4px rgba(21, 48, 58, .12); }
+  .count .add:disabled { opacity: .45; cursor: default; box-shadow: none; transform: none; }
 
   .count .undo {
-    min-width: 2.75rem;
-    font-size: 1.1rem;
+    min-width: 2.6rem;
+    min-height: 2.6rem;
+    font-size: 1.05rem;
     line-height: 1;
+    color: var(--ink);
     background: transparent;
-    border-color: transparent;
-    opacity: .55;
+    border: 0;
+    border-radius: .8rem;
+    opacity: .5;
+    cursor: pointer;
   }
   .count .undo[hidden] { display: none; }
 
   footer {
     text-align: center;
     font-size: .85rem;
-    opacity: .55;
-    margin-top: 1.6rem;
+    opacity: .5;
+    margin-top: 1.8rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .cat .pose { transition: none; }
+    * { animation: none !important; transition: none !important; }
   }
 </style>
 </head>
@@ -230,11 +369,12 @@
 
     <h1>Juca &amp; Star</h1>
     <p class="date" id="date"></p>
+    <div class="rail" id="rail" aria-hidden="true"></div>
     <p class="progress" id="progress" role="status"></p>
     <p class="mood" id="mood"></p>
   </div>
 
-  <section class="group">
+  <section class="group" style="--i: 0">
     <h2>Os dois</h2>
     <ul>
       <li><label><input type="checkbox" data-id="agua"><span class="txt"><span class="name">Trocar a água</span></span></label></li>
@@ -242,64 +382,66 @@
       <li><label><input type="checkbox" data-id="caixinhas"><span class="txt"><span class="name">Limpar as caixinhas</span></span></label></li>
       <li><label><input type="checkbox" data-id="janelas"><span class="txt"><span class="name">Abrir uma ou duas janelas</span><span class="note">Para ventilar o apartamento.</span></span></label></li>
       <li><label><input type="checkbox" data-id="vistoria"><span class="txt"><span class="name">Ver se não quebraram nada</span></span></label></li>
-      <li id="li-treats">
-        <div class="treat">
-          <span class="txt">
-            <span class="name">Treat molhado</span>
-            <span class="note">Dois no total, nada além disso. Nos potinhos de vidro que ficam na lavanderia.</span>
-          </span>
-          <span class="count">
-            <button type="button" class="undo" id="treat-undo" hidden aria-label="Zerar os treats">↺</button>
-            <button type="button" id="treat-add"><span id="treat-n">0</span> / 2</button>
-          </span>
-        </div>
-      </li>
     </ul>
   </section>
 
-  <section class="group group--juca">
+  <section class="group group--treat" style="--i: 1" id="treat-card">
+    <h2>Petiscos — os 4 dias inteiros</h2>
+    <div class="treat">
+      <span class="txt">
+        <span class="name">Treat molhado</span>
+        <span class="note">Só <b>dois no total</b> em toda a estadia, não dois por dia. Cada treat serve os dois gatos: divida no meio, nos potinhos de vidro da lavanderia.</span>
+      </span>
+      <span class="count">
+        <button type="button" class="undo" id="treat-undo" hidden aria-label="Zerar a contagem de treats">↺</button>
+        <button type="button" class="add" id="treat-add"><span id="treat-n">0</span> / 2</button>
+      </span>
+    </div>
+    <p class="treat-left" id="treat-left"></p>
+  </section>
+
+  <section class="group group--juca" style="--i: 2">
     <h2>Juca</h2>
     <ul>
       <li><label><input type="checkbox" data-id="colo"><span class="txt"><span class="name">Dar colo</span><span class="note">Ele pede. Vale a pena.</span></span></label></li>
     </ul>
   </section>
 
-  <section class="group group--star">
+  <section class="group group--star" style="--i: 3">
     <h2>Star</h2>
     <ul>
       <li><label><input type="checkbox" data-id="chuveiro"><span class="txt"><span class="name">Ligar o chuveiro</span><span class="note">Deixe a porta do box aberta para ela entrar.</span></span></label></li>
     </ul>
   </section>
 
-  <section class="group group--exit">
+  <section class="group group--exit" style="--i: 4">
     <h2>Antes de sair</h2>
     <ul>
       <li><label><input type="checkbox" data-id="box"><span class="txt"><span class="name">Fechar a porta do box</span><span class="note">Se ficar aberta, o Juca faz bagunça.</span></span></label></li>
     </ul>
   </section>
 
-  <footer>A lista zera sozinha todo dia. Obrigado! 🐾</footer>
+  <footer>As tarefas do dia zeram sozinhas na virada. Os petiscos não — são dois para a estadia inteira. Obrigado! 🐾</footer>
 </main>
 
 <script>
   const KEY = 'cat-daily';
   const TREAT_MAX = 2;
-  const ITEMS = ['agua', 'racao', 'caixinhas', 'janelas', 'vistoria', 'treats', 'colo', 'chuveiro', 'box'];
+  const ITEMS = ['agua', 'racao', 'caixinhas', 'janelas', 'vistoria', 'colo', 'chuveiro', 'box'];
 
   // Data local, não UTC: toISOString() viraria o dia às 21h no Brasil.
   const today = () => new Date().toLocaleDateString('sv');
 
+  // As tarefas do dia zeram na virada; os treats são 2 para toda a estadia
+  // e por isso atravessam o reset diário.
   function load(raw, day) {
-    try {
-      const s = JSON.parse(raw);
-      if (s && s.d === day) return { d: day, done: s.done || {}, treats: s.treats || 0 };
-    } catch (e) { /* estado corrompido: começa limpo */ }
-    return { d: day, done: {}, treats: 0 };
+    let s = {};
+    try { s = JSON.parse(raw) || {}; } catch (e) { /* estado corrompido: começa limpo */ }
+    const treats = Math.min(TREAT_MAX, Math.max(0, Math.trunc(s.treats) || 0));
+    return { d: day, done: s.d === day && s.done ? s.done : {}, treats };
   }
 
   const bump = t => Math.min(TREAT_MAX, t + 1);
-
-  let state = load(readStore(), today());
 
   function readStore() {
     try { return localStorage.getItem(KEY); } catch (e) { return null; }
@@ -309,8 +451,12 @@
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* modo privado: só não persiste */ }
   }
 
+  let state = load(readStore(), today());
+
   const boxes = [...document.querySelectorAll('input[data-id]')];
   const el = id => document.getElementById(id);
+
+  const ticks = ITEMS.map(() => el('rail').appendChild(document.createElement('i')));
 
   function render() {
     for (const box of boxes) {
@@ -318,19 +464,27 @@
       box.closest('li').classList.toggle('is-done', box.checked);
     }
 
+    const restam = TREAT_MAX - state.treats;
     el('treat-n').textContent = state.treats;
-    el('treat-add').disabled = state.treats >= TREAT_MAX;
+    el('treat-add').disabled = restam === 0;
     el('treat-undo').hidden = state.treats === 0;
-    el('li-treats').classList.toggle('is-done', state.treats >= TREAT_MAX);
+    el('treat-card').classList.toggle('is-spent', restam === 0);
+    el('treat-left').textContent = restam === 0
+      ? 'Os dois treats já foram. Nenhum a mais até o fim da estadia.'
+      : restam === 1
+        ? 'Resta 1 treat para o restante da estadia.'
+        : 'Nenhum treat dado ainda. Você tem 2 para todos os dias.';
 
-    const done = ITEMS.filter(id => id === 'treats' ? state.treats >= TREAT_MAX : !!state.done[id]).length;
+    const done = ITEMS.filter(id => !!state.done[id]).length;
     const left = ITEMS.length - done;
+
+    ticks.forEach((t, i) => t.classList.toggle('on', i < done));
 
     el('progress').innerHTML = left === 0
       ? 'Tudo feito.'
       : `Faltam <b>${left}</b> de <b>${ITEMS.length}</b>`;
 
-    const pose = left === 0 ? 2 : done >= 5 ? 1 : 0;
+    const pose = left === 0 ? 2 : done >= ITEMS.length / 2 ? 1 : 0;
     document.querySelector('.cat').dataset.pose = pose;
     el('mood').textContent = ['O Juca ainda está te olhando.', 'Já dá para relaxar um pouco.', 'Os dois dormindo.'][pose];
   }
@@ -361,11 +515,12 @@
   render();
 
   if (location.search.includes('selftest')) {
-    const velho = '{"d":"2026-07-23","done":{"agua":true},"treats":2}';
-    console.assert(load(velho, '2026-07-24').treats === 0, 'reset diário deve zerar os treats');
-    console.assert(load(velho, '2026-07-24').done.agua === undefined, 'reset diário deve desmarcar os itens');
+    const velho = '{"d":"2026-07-23","done":{"agua":true},"treats":1}';
+    console.assert(load(velho, '2026-07-24').done.agua === undefined, 'reset diário deve desmarcar os itens do dia');
+    console.assert(load(velho, '2026-07-24').treats === 1, 'treats valem para a estadia: NÃO zeram na virada do dia');
     console.assert(load('{"d":"2026-07-24","done":{"agua":true},"treats":1}', '2026-07-24').done.agua === true, 'mesmo dia deve preservar as marcações');
     console.assert(load('lixo', '2026-07-24').treats === 0, 'estado corrompido deve começar limpo');
+    console.assert(load('{"treats":9}', '2026-07-24').treats === TREAT_MAX, 'treats salvo acima do teto deve ser limitado a 2');
     console.assert(bump(bump(bump(0))) === TREAT_MAX, 'treat deve travar em 2');
     console.log('selftest ok');
   }
