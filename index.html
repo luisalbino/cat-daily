@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juca &amp; Star — o que fazer hoje</title>
+<meta name="description" content="Checklist diário dos cuidados do Juca e da Star.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐈</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tile: #E7EFEC;
+    --card: #FCFEFD;
+    --ink: #15303A;
+    --juca: #F0A62E;
+    --star: #2F8FA6;
+    --alerta: #C7455C;
+    --hair: rgba(21, 48, 58, .12);
+    --display: "Bricolage Grotesque", "Segoe UI", -apple-system, sans-serif;
+    --body: "Instrument Sans", -apple-system, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--tile);
+    color: var(--ink);
+    font: 400 1rem/1.5 var(--body);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .page {
+    max-width: 32rem;
+    margin: 0 auto;
+    padding: 1.5rem 1.1rem 3rem;
+  }
+
+  /* ---------- topo: o gato que relaxa ---------- */
+
+  .hero { text-align: center; margin-bottom: 1.5rem; }
+
+  .cat { display: block; width: 11rem; height: auto; margin: 0 auto .35rem; }
+  .cat .pose { opacity: 0; transition: opacity .5s ease; }
+  .cat[data-pose="0"] .pose-0,
+  .cat[data-pose="1"] .pose-1,
+  .cat[data-pose="2"] .pose-2 { opacity: 1; }
+  .cat .eye { fill: var(--tile); }
+  .cat .line { fill: none; stroke: var(--tile); stroke-width: 2.4; stroke-linecap: round; }
+  .cat .tail { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
+  .cat .zzz { font: 800 15px var(--display); fill: var(--star); }
+
+  h1 {
+    font: 800 1.9rem/1.1 var(--display);
+    letter-spacing: -.02em;
+    margin: 0 0 .1rem;
+  }
+
+  .date { font-size: .95rem; opacity: .65; margin: 0; }
+
+  .progress {
+    font: 600 1rem/1.4 var(--body);
+    margin: .9rem 0 0;
+  }
+  .progress b { font-variant-numeric: tabular-nums; }
+
+  .mood { font-size: .9rem; opacity: .6; margin: .1rem 0 0; font-style: italic; }
+
+  /* ---------- grupos ---------- */
+
+  .group {
+    background: var(--card);
+    border-radius: 1.1rem;
+    padding: .35rem 1rem 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 0 var(--hair);
+  }
+
+  .group > h2 {
+    font: 600 .72rem/1 var(--body);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--who, var(--ink));
+    margin: 1rem 0 .35rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .group > h2::before {
+    content: "";
+    width: .22rem;
+    height: 1rem;
+    border-radius: 1rem;
+    background: currentColor;
+  }
+
+  .group--juca { --who: #A96A05; }
+  .group--star { --who: var(--star); }
+
+  .group--exit {
+    border: 2px solid var(--alerta);
+    background: #FDF4F5;
+    --who: var(--alerta);
+  }
+
+  /* ---------- itens ---------- */
+
+  ul { list-style: none; margin: 0; padding: 0; }
+
+  li + li { border-top: 1px solid var(--hair); }
+
+  li label,
+  .treat {
+    display: flex;
+    align-items: flex-start;
+    gap: .8rem;
+    min-height: 3rem;
+    padding: .7rem 0;
+    cursor: pointer;
+  }
+
+  li input[type="checkbox"] {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    accent-color: var(--star);
+  }
+
+  .txt { display: block; }
+  .name { display: block; font-weight: 500; }
+  .note { display: block; font-size: .84rem; opacity: .62; margin-top: .15rem; }
+
+  li.is-done .name { text-decoration: line-through; }
+  li.is-done .txt { opacity: .45; }
+
+  :focus-visible { outline: 3px solid var(--star); outline-offset: 3px; }
+
+  /* ---------- contador de treats ---------- */
+
+  .treat { cursor: default; }
+  .treat .txt { flex: 1; }
+
+  .count {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+  }
+
+  .count button {
+    font: 600 1rem var(--body);
+    color: var(--ink);
+    background: var(--tile);
+    border: 1px solid var(--hair);
+    border-radius: .7rem;
+    min-width: 3.4rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .count button:disabled { opacity: .5; cursor: default; }
+
+  .count .undo {
+    min-width: 2.75rem;
+    font-size: 1.1rem;
+    line-height: 1;
+    background: transparent;
+    border-color: transparent;
+    opacity: .55;
+  }
+  .count .undo[hidden] { display: none; }
+
+  footer {
+    text-align: center;
+    font-size: .85rem;
+    opacity: .55;
+    margin-top: 1.6rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cat .pose { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <div class="hero">
+    <svg class="cat" data-pose="0" viewBox="0 0 140 92" role="img" aria-hidden="true">
+      <!-- 0: sentado, alerta -->
+      <g class="pose pose-0" fill="var(--ink)">
+        <path class="tail" d="M84 70 C104 70 108 46 96 40"/>
+        <ellipse cx="62" cy="58" rx="21" ry="19"/>
+        <polygon points="49,22 45,5 61,15"/>
+        <polygon points="75,22 79,5 63,15"/>
+        <circle cx="62" cy="31" r="16"/>
+        <ellipse cx="53" cy="76" rx="7" ry="4"/>
+        <ellipse cx="71" cy="76" rx="7" ry="4"/>
+        <circle class="eye" cx="56" cy="31" r="2.4"/>
+        <circle class="eye" cx="68" cy="31" r="2.4"/>
+      </g>
+      <!-- 1: deitado, relaxando -->
+      <g class="pose pose-1" fill="var(--ink)">
+        <path class="tail" d="M34 68 C16 70 16 52 30 54"/>
+        <ellipse cx="66" cy="62" rx="36" ry="16"/>
+        <polygon points="88,40 85,25 99,33"/>
+        <polygon points="110,40 113,25 100,33"/>
+        <circle cx="99" cy="49" r="15"/>
+        <ellipse cx="82" cy="76" rx="8" ry="4"/>
+        <ellipse cx="100" cy="76" rx="8" ry="4"/>
+        <path class="line" d="M91 49 h5"/>
+        <path class="line" d="M104 49 h5"/>
+      </g>
+      <!-- 2: dormindo -->
+      <g class="pose pose-2" fill="var(--ink)">
+        <path class="tail" d="M98 66 C116 58 104 40 88 48"/>
+        <ellipse cx="66" cy="66" rx="42" ry="15"/>
+        <polygon points="28,50 22,37 38,42"/>
+        <polygon points="48,48 52,35 40,41"/>
+        <circle cx="38" cy="58" r="14"/>
+        <path class="line" d="M31 58 q4 4 8 0"/>
+        <path class="line" d="M43 58 q4 4 8 0"/>
+        <text class="zzz" x="96" y="26">z z Z</text>
+      </g>
+    </svg>
+
+    <h1>Juca &amp; Star</h1>
+    <p class="date" id="date"></p>
+    <p class="progress" id="progress" role="status"></p>
+    <p class="mood" id="mood"></p>
+  </div>
+
+  <section class="group">
+    <h2>Os dois</h2>
+    <ul>
+      <li><label><input type="checkbox" data-id="agua"><span class="txt"><span class="name">Trocar a água</span></span></label></li>
+      <li><label><input type="checkbox" data-id="racao"><span class="txt"><span class="name">Colocar ração</span></span></label></li>
+      <li><label><input type="checkbox" data-id="caixinhas"><span class="txt"><span class="name">Limpar as caixinhas</span></span></label></li>
+      <li><label><input type="checkbox" data-id="janelas"><span class="txt"><span class="name">Abrir uma ou duas janelas</span><span class="note">Para ventilar o apartamento.</span></span></label></li>
+      <li><label><input type="checkbox" data-id="vistoria"><span class="txt"><span class="name">Ver se não quebraram nada</span></span></label></li>
+      <li id="li-treats">
+        <div class="treat">
+          <span class="txt">
+            <span class="name">Treat molhado</span>
+            <span class="note">Dois no total, nada além disso. Nos potinhos de vidro que ficam na lavanderia.</span>
+          </span>
+          <span class="count">
+            <button type="button" class="undo" id="treat-undo" hidden aria-label="Zerar os treats">↺</button>
+            <button type="button" id="treat-add"><span id="treat-n">0</span> / 2</button>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="group group--juca">
+    <h2>Juca</h2>
+    <ul>
+      <li><label><input type="checkbox" data-id="colo"><span class="txt"><span class="name">Dar colo</span><span class="note">Ele pede. Vale a pena.</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="group group--star">
+    <h2>Star</h2>
+    <ul>
+      <li><label><input type="checkbox" data-id="chuveiro"><span class="txt"><span class="name">Ligar o chuveiro</span><span class="note">Deixe a porta do box aberta para ela entrar.</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="group group--exit">
+    <h2>Antes de sair</h2>
+    <ul>
+      <li><label><input type="checkbox" data-id="box"><span class="txt"><span class="name">Fechar a porta do box</span><span class="note">Se ficar aberta, o Juca faz bagunça.</span></span></label></li>
+    </ul>
+  </section>
+
+  <footer>A lista zera sozinha todo dia. Obrigado! 🐾</footer>
+</main>
+
+<script>
+  const KEY = 'cat-daily';
+  const TREAT_MAX = 2;
+  const ITEMS = ['agua', 'racao', 'caixinhas', 'janelas', 'vistoria', 'treats', 'colo', 'chuveiro', 'box'];
+
+  // Data local, não UTC: toISOString() viraria o dia às 21h no Brasil.
+  const today = () => new Date().toLocaleDateString('sv');
+
+  function load(raw, day) {
+    try {
+      const s = JSON.parse(raw);
+      if (s && s.d === day) return { d: day, done: s.done || {}, treats: s.treats || 0 };
+    } catch (e) { /* estado corrompido: começa limpo */ }
+    return { d: day, done: {}, treats: 0 };
+  }
+
+  const bump = t => Math.min(TREAT_MAX, t + 1);
+
+  let state = load(readStore(), today());
+
+  function readStore() {
+    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* modo privado: só não persiste */ }
+  }
+
+  const boxes = [...document.querySelectorAll('input[data-id]')];
+  const el = id => document.getElementById(id);
+
+  function render() {
+    for (const box of boxes) {
+      box.checked = !!state.done[box.dataset.id];
+      box.closest('li').classList.toggle('is-done', box.checked);
+    }
+
+    el('treat-n').textContent = state.treats;
+    el('treat-add').disabled = state.treats >= TREAT_MAX;
+    el('treat-undo').hidden = state.treats === 0;
+    el('li-treats').classList.toggle('is-done', state.treats >= TREAT_MAX);
+
+    const done = ITEMS.filter(id => id === 'treats' ? state.treats >= TREAT_MAX : !!state.done[id]).length;
+    const left = ITEMS.length - done;
+
+    el('progress').innerHTML = left === 0
+      ? 'Tudo feito.'
+      : `Faltam <b>${left}</b> de <b>${ITEMS.length}</b>`;
+
+    const pose = left === 0 ? 2 : done >= 5 ? 1 : 0;
+    document.querySelector('.cat').dataset.pose = pose;
+    el('mood').textContent = ['O Juca ainda está te olhando.', 'Já dá para relaxar um pouco.', 'Os dois dormindo.'][pose];
+  }
+
+  for (const box of boxes) {
+    box.addEventListener('change', () => {
+      state.done[box.dataset.id] = box.checked;
+      save();
+      render();
+    });
+  }
+
+  el('treat-add').addEventListener('click', () => { state.treats = bump(state.treats); save(); render(); });
+  el('treat-undo').addEventListener('click', () => { state.treats = 0; save(); render(); });
+
+  // Aba aberta durante a virada do dia: recarrega o estado ao voltar para ela.
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && state.d !== today()) {
+      state = load(readStore(), today());
+      render();
+    }
+  });
+
+  el('date').textContent = new Date()
+    .toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })
+    .replace(/^./, c => c.toUpperCase());
+
+  render();
+
+  if (location.search.includes('selftest')) {
+    const velho = '{"d":"2026-07-23","done":{"agua":true},"treats":2}';
+    console.assert(load(velho, '2026-07-24').treats === 0, 'reset diário deve zerar os treats');
+    console.assert(load(velho, '2026-07-24').done.agua === undefined, 'reset diário deve desmarcar os itens');
+    console.assert(load('{"d":"2026-07-24","done":{"agua":true},"treats":1}', '2026-07-24').done.agua === true, 'mesmo dia deve preservar as marcações');
+    console.assert(load('lixo', '2026-07-24').treats === 0, 'estado corrompido deve começar limpo');
+    console.assert(bump(bump(bump(0))) === TREAT_MAX, 'treat deve travar em 2');
+    console.log('selftest ok');
+  }
+</script>
+</body>
+</html>
