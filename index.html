@@ -417,6 +417,7 @@
   <section class="group group--exit" style="--i: 4">
     <h2>Antes de sair</h2>
     <ul>
+      <li><label><input type="checkbox" data-id="janelas-fechar"><span class="txt"><span class="name">Fechar as janelas</span><span class="note">As mesmas que você abriu para ventilar.</span></span></label></li>
       <li><label><input type="checkbox" data-id="box"><span class="txt"><span class="name">Fechar a porta do box</span><span class="note">Se ficar aberta, o Juca faz bagunça.</span></span></label></li>
     </ul>
   </section>
@@ -427,7 +428,7 @@
 <script>
   const KEY = 'cat-daily';
   const TREAT_MAX = 2;
-  const ITEMS = ['agua', 'racao', 'caixinhas', 'janelas', 'vistoria', 'colo', 'chuveiro', 'box'];
+  const ITEMS = ['agua', 'racao', 'caixinhas', 'janelas', 'vistoria', 'colo', 'chuveiro', 'janelas-fechar', 'box'];
 
   // Data local, não UTC: toISOString() viraria o dia às 21h no Brasil.
   const today = () => new Date().toLocaleDateString('sv');
