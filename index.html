@@ -274,7 +274,7 @@
     <br><br>
     <b>Inglês.</b> Sessões marcadas <span class="tag">EN</span> são apresentadas em inglês; a plenária do dia 28 tem tradução simultânea.
     <br><br>
-    <b>Minha agenda.</b> As estrelas valem para esta sessão do navegador e somem se você recarregar a página. Use “Copiar agenda” para levar suas escolhas para outro lugar antes de fechar.
+    <b>Minha agenda.</b> As estrelas ficam salvas neste navegador e continuam aí quando você recarregar ou voltar depois. Elas não viajam entre celular e computador — para isso, use “Copiar agenda”. Limpar os dados do site (ou navegar anônimo) apaga as escolhas.
   </footer>
 </div>
 
@@ -443,8 +443,9 @@ const S = [
 [28,'17:55',1,'plenaria','Simple Wins','Uri Levine','en']
 ];
 
-const SESSIONS = S.map((r,i)=>({
-  key:i, day:r[0], time:r[1], stage:r[2], track:r[3],
+// key é dia|hora|palco, não o índice: sobrevive a reordenar ou editar o array S
+const SESSIONS = S.map(r=>({
+  key:r[0]+'|'+r[1]+'|'+r[2], day:r[0], time:r[1], stage:r[2], track:r[3],
   title:r[4], who:r[5], open:r[6].includes('o'), en:r[6].includes('en')
 }));
 
@@ -453,7 +454,22 @@ const DAY_LABEL = {26:'26 qua',27:'27 qui',28:'28 sex'};
 const DAY_LONG  = {26:'Quarta, 26 de agosto',27:'Quinta, 27 de agosto',28:'Sexta, 28 de agosto'};
 const TIME_ORDER = ['13:00','13:15','13:45','14:00','14:15','15:10','16:05','16:45','17:00','17:40','17:55'];
 
-const state = { day:'all', fams:new Set(), q:'', view:'track', mine:new Set(), onlyMine:false };
+/* ---------- minha agenda (localStorage) ---------- */
+const STORE_KEY = 'ss2026.mine';
+const VALID_KEYS = new Set(SESSIONS.map(s=>s.key));
+function loadMine(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(STORE_KEY));
+    // descarta chaves de sessões que não existem mais na grade
+    return new Set(Array.isArray(raw) ? raw.filter(k=>VALID_KEYS.has(k)) : []);
+  }catch(e){ return new Set(); }
+}
+function saveMine(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify([...state.mine])); }
+  catch(e){ /* modo privado ou storage cheio: segue só em memória */ }
+}
+
+const state = { day:'all', fams:new Set(), q:'', view:'track', mine:loadMine(), onlyMine:false };
 
 /* ---------- family filter chips ---------- */
 const famrow = document.getElementById('famrow');
@@ -531,8 +547,9 @@ function render(){
   view.innerHTML = state.view==='track' ? renderTracks(list) : renderTime(list);
   view.querySelectorAll('.star').forEach(b=>{
     b.onclick = ()=>{
-      const k = Number(b.dataset.k);
+      const k = b.dataset.k;
       state.mine.has(k) ? state.mine.delete(k) : state.mine.add(k);
+      saveMine();
       render();
     };
   });
@@ -629,6 +646,28 @@ function copyAgenda(){
 }
 
 render();
+
+/* autoteste da persistência: abra index.html?selftest e veja o console */
+if(location.search.includes('selftest')){
+  const ok=(c,m)=>console[c?'log':'error']((c?'ok    ':'FALHA ')+m);
+  const backup=localStorage.getItem(STORE_KEY);
+
+  localStorage.setItem(STORE_KEY, JSON.stringify(['26|14:15|2','sessao|que|sumiu']));
+  const loaded=loadMine();
+  ok(loaded.has('26|14:15|2'), 'carrega chave válida do localStorage');
+  ok(!loaded.has('sessao|que|sumiu'), 'descarta chave de sessão que saiu da grade');
+
+  localStorage.setItem(STORE_KEY, '{json quebrado');
+  ok(loadMine().size===0, 'JSON corrompido não derruba a página');
+
+  state.mine=new Set(['28|17:55|1']); saveMine();
+  ok(JSON.parse(localStorage.getItem(STORE_KEY))[0]==='28|17:55|1', 'grava a escolha no localStorage');
+
+  ok(new Set(SESSIONS.map(s=>s.key)).size===SESSIONS.length, 'toda sessão tem chave única (dia|hora|palco)');
+
+  backup===null ? localStorage.removeItem(STORE_KEY) : localStorage.setItem(STORE_KEY, backup);
+  state.mine=loadMine(); render();
+}
 </script>
 </body>
 </html>
