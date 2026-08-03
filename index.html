@@ -1,530 +1,634 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Juca &amp; Star — o que fazer hoje</title>
-<meta name="description" content="Checklist diário dos cuidados do Juca e da Star.">
+<title>Startup Summit 2026 — Grade por trilha</title>
+<meta name="description" content="Programação do Startup Summit 2026 organizada por trilha e por horário.">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐈</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --tile: #E4EDEA;
-    --tile-hi: #F3F8F6;
-    --card: #FFFFFF;
-    --ink: #15303A;
-    --juca: #A9690A;
-    --star: #2F8FA6;
-    --alerta: #C2415A;
-    --hair: rgba(21, 48, 58, .10);
-    --display: "Bricolage Grotesque", "Segoe UI", -apple-system, sans-serif;
-    --body: "Instrument Sans", -apple-system, "Segoe UI", sans-serif;
+  :root{
+    --ink:#101E28;
+    --ink-2:#42545F;
+    --ink-3:#75868F;
+    --paper:#ECEFEE;
+    --card:#FFFFFF;
+    --rule:#D2DAD8;
+    --rule-soft:#E4E9E8;
+    --accent:#0B6E6E;
 
-    /* Sombra em duas camadas: contato curto + difusão longa. */
-    --lift: 0 1px 2px rgba(21, 48, 58, .05), 0 14px 30px -20px rgba(21, 48, 58, .45);
-    --lift-hi: 0 2px 4px rgba(21, 48, 58, .07), 0 26px 46px -24px rgba(21, 48, 58, .55);
-    --inset: inset 0 1px 0 rgba(255, 255, 255, .9);
+    --fam-plenaria:#A31D6B;
+    --fam-software:#5B2CD6;
+    --fam-vertical:#0E7A56;
+    --fam-capital:#14589E;
+    --fam-gtm:#B4531A;
+    --fam-seg:#8F2323;
+    --fam-work:#4A5A66;
+
+    --display:'Archivo Black','Arial Black',Impact,system-ui,sans-serif;
+    --cond:'Oswald','Arial Narrow','Helvetica Neue',system-ui,sans-serif;
+    --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
   }
-
-  * { box-sizing: border-box; }
-
-  html { -webkit-text-size-adjust: 100%; }
-
-  body {
-    margin: 0;
-    min-height: 100vh;
-    background:
-      radial-gradient(115% 70% at 50% -12%, var(--tile-hi) 0%, transparent 62%),
-      var(--tile);
-    color: var(--ink);
-    font: 400 1rem/1.5 var(--body);
-    -webkit-tap-highlight-color: transparent;
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--body);font-size:15px;line-height:1.5;
   }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px 80px}
 
-  .page {
-    max-width: 32rem;
-    margin: 0 auto;
-    padding: 2rem 1.15rem 3.5rem;
+  /* ---------- masthead ---------- */
+  .masthead{background:var(--ink);color:#fff;padding:26px 0 0}
+  .masthead .wrap{padding-bottom:0}
+  .eyebrow{
+    font-family:var(--cond);text-transform:uppercase;letter-spacing:.22em;
+    font-size:11px;color:#8FB4B4;margin:0 0 10px
   }
-
-  /* ---------- topo: o gato que relaxa ---------- */
-
-  .hero { text-align: center; margin-bottom: 1.75rem; }
-
-  .cat {
-    display: block;
-    width: 10.5rem;
-    height: auto;
-    margin: 0 auto .5rem;
-    filter: drop-shadow(0 12px 16px rgba(21, 48, 58, .16));
-    transition: filter .6s ease;
+  h1{
+    font-family:var(--display);font-size:clamp(30px,6.4vw,58px);line-height:.94;
+    margin:0;letter-spacing:-.02em;text-transform:uppercase
   }
-  .cat[data-pose="2"] { filter: drop-shadow(0 10px 26px rgba(47, 143, 166, .32)); }
-  .cat .pose { opacity: 0; transition: opacity .45s ease; }
-  .cat[data-pose="0"] .pose-0,
-  .cat[data-pose="1"] .pose-1,
-  .cat[data-pose="2"] .pose-2 { opacity: 1; }
-  .cat .eye { fill: var(--tile-hi); }
-  .cat .line { fill: none; stroke: var(--tile-hi); stroke-width: 2.4; stroke-linecap: round; }
-  .cat .tail { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
-  .cat .zzz { font: 800 15px var(--display); fill: var(--star); }
-
-  h1 {
-    font: 800 2.15rem/1.05 var(--display);
-    letter-spacing: -.025em;
-    margin: 0;
+  .dateline{
+    display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;
+    margin:16px 0 0;font-family:var(--cond);text-transform:uppercase;
+    letter-spacing:.1em;font-size:13px;color:#C9D8D8
   }
+  .dateline b{color:#fff;font-weight:600}
 
-  .date {
-    font-size: .9rem;
-    letter-spacing: .01em;
-    opacity: .6;
-    margin: .3rem 0 0;
+  /* signature: the 6-slot rhythm rail */
+  .rhythm{margin:24px 0 0;border-top:1px solid rgba(255,255,255,.16);padding:16px 0 20px}
+  .rhythm-label{
+    font-family:var(--cond);text-transform:uppercase;letter-spacing:.18em;
+    font-size:10px;color:#7FA6A6;margin-bottom:10px
   }
-
-  /* trilha de progresso: um traço por tarefa, não uma barra genérica */
-  .rail {
-    display: flex;
-    gap: .28rem;
-    justify-content: center;
-    margin: 1.15rem 0 .7rem;
+  .rhythm-row{display:flex;gap:6px;align-items:stretch}
+  .slot{
+    flex:1;min-width:0;background:rgba(255,255,255,.07);
+    border-top:2px solid var(--accent);padding:8px 8px 10px
   }
-  .rail i {
-    display: block;
-    width: 1.5rem;
-    height: .3rem;
-    border-radius: 1rem;
-    background: rgba(21, 48, 58, .13);
-    box-shadow: var(--inset);
-    transition: background .35s ease, transform .35s ease;
+  .slot .t{font-family:var(--mono);font-size:13px;font-weight:600;color:#fff}
+  .slot .n{font-family:var(--cond);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#8FB4B4;margin-top:3px}
+  .slot.thin{flex:.55;border-top-color:#3C5B60}
+  .slot.thin .t{color:#B9CCCC;font-size:12px}
+
+  /* ---------- controls ---------- */
+  .controls{
+    position:sticky;top:0;z-index:20;background:var(--paper);
+    border-bottom:1px solid var(--rule);padding:12px 0
   }
-  .rail i.on {
-    background: var(--star);
-    transform: scaleY(1.15);
+  .controls .wrap{padding-bottom:0;display:flex;flex-direction:column;gap:10px}
+  .ctl-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .ctl-label{
+    font-family:var(--cond);text-transform:uppercase;letter-spacing:.16em;
+    font-size:10px;color:var(--ink-3);margin-right:2px
   }
-
-  .progress { font: 600 1.05rem/1.4 var(--body); margin: 0; }
-  .progress b { font-variant-numeric: tabular-nums; }
-
-  .mood {
-    font-size: .88rem;
-    font-style: italic;
-    opacity: .58;
-    margin: .2rem 0 0;
+  button{font:inherit;cursor:pointer}
+  .chip{
+    border:1px solid var(--rule);background:var(--card);color:var(--ink-2);
+    border-radius:2px;padding:5px 11px;font-family:var(--cond);
+    text-transform:uppercase;letter-spacing:.08em;font-size:12px;
+    transition:background .12s,color .12s,border-color .12s
   }
-
-  /* ---------- grupos ---------- */
-
-  .group {
-    position: relative;
-    background: var(--card);
-    border: 1px solid rgba(255, 255, 255, .7);
-    border-radius: 1.25rem;
-    padding: .4rem 1.15rem 1.1rem;
-    margin-bottom: 1.05rem;
-    box-shadow: var(--lift);
-    transition: box-shadow .3s ease, transform .3s ease;
-    animation: rise .55s cubic-bezier(.2, .75, .3, 1) backwards;
-    animation-delay: calc(var(--i) * 65ms);
+  .chip:hover{border-color:var(--ink-3)}
+  .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .chip.fam[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
+  .chip .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:1px}
+  .chip.fam[aria-pressed="true"] .dot{background:#fff}
+  .seg{display:flex;border:1px solid var(--ink);border-radius:2px;overflow:hidden}
+  .seg button{
+    border:0;background:var(--card);color:var(--ink-2);padding:5px 13px;
+    font-family:var(--cond);text-transform:uppercase;letter-spacing:.08em;font-size:12px
   }
-
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(14px); }
+  .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .search{
+    flex:1;min-width:180px;border:1px solid var(--rule);background:var(--card);
+    border-radius:2px;padding:6px 10px;font-size:14px;color:var(--ink)
   }
-
-  @media (hover: hover) and (pointer: fine) {
-    .group:hover {
-      box-shadow: var(--lift-hi);
-      transform: translateY(-2px);
-    }
+  .search::placeholder{color:var(--ink-3)}
+  .spacer{flex:1}
+  .mine{
+    border:1px solid var(--accent);background:transparent;color:var(--accent);
+    border-radius:2px;padding:5px 11px;font-family:var(--cond);
+    text-transform:uppercase;letter-spacing:.08em;font-size:12px
   }
+  .mine:hover{background:var(--accent);color:#fff}
+  .mine[disabled]{opacity:.4;cursor:default}
+  .mine[disabled]:hover{background:transparent;color:var(--accent)}
 
-  .group > h2 {
-    font: 600 .7rem/1 var(--body);
-    letter-spacing: .15em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin: 1.1rem 0 .3rem;
-    display: flex;
-    align-items: center;
-    gap: .55rem;
+  /* ---------- track cards ---------- */
+  .famgroup{margin-top:38px}
+  .famhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .famhead .bar{width:26px;height:3px;background:var(--c)}
+  .famhead h2{
+    font-family:var(--cond);text-transform:uppercase;letter-spacing:.16em;
+    font-size:13px;font-weight:600;margin:0;color:var(--ink)
   }
-  .group > h2::before {
-    content: "";
-    width: .2rem;
-    height: 1.05rem;
-    border-radius: 1rem;
-    background: currentColor;
+  .famhead .count{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+  .track{
+    background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--c);
+    border-radius:2px;padding:16px 16px 6px;display:flex;flex-direction:column
   }
-
-  .group { --accent: var(--star); }
-  .group--juca { --accent: var(--juca); }
-
-  .group--exit {
-    --accent: var(--alerta);
-    background: linear-gradient(180deg, #FEF7F8, #FFFFFF 70%);
-    border-color: rgba(194, 65, 90, .35);
-    box-shadow: 0 1px 2px rgba(194, 65, 90, .08), 0 16px 34px -20px rgba(194, 65, 90, .5);
+  .track > h3{
+    font-family:var(--body);font-weight:700;font-size:18px;line-height:1.2;
+    margin:0 0 4px;letter-spacing:-.01em
   }
-  @media (hover: hover) and (pointer: fine) {
-    .group--exit:hover {
-      box-shadow: 0 2px 5px rgba(194, 65, 90, .1), 0 26px 46px -22px rgba(194, 65, 90, .6);
-    }
+  .track .meta{
+    font-family:var(--cond);text-transform:uppercase;letter-spacing:.12em;
+    font-size:10.5px;color:var(--c);margin-bottom:4px
   }
-
-  /* ---------- itens ---------- */
-
-  ul { list-style: none; margin: 0; padding: 0; }
-
-  li { border-radius: .7rem; transition: background .2s ease; }
-  li + li { box-shadow: 0 -1px 0 var(--hair); }
-
-  li label,
-  .treat {
-    display: flex;
-    align-items: flex-start;
-    gap: .85rem;
-    min-height: 3rem;
-    padding: .75rem .1rem;
-    cursor: pointer;
+  .track .note{font-size:12.5px;color:var(--ink-2);margin:6px 0 2px;line-height:1.45}
+  .track .inferred{font-size:11.5px;color:var(--ink-3);font-style:italic;margin:6px 0 0}
+  .sessions{list-style:none;margin:12px 0 0;padding:0}
+  .sess{
+    display:grid;grid-template-columns:58px 1fr 26px;gap:10px;
+    padding:9px 0;border-top:1px solid var(--rule-soft);align-items:start
   }
-
-  @media (hover: hover) and (pointer: fine) {
-    li:has(label):hover { background: rgba(21, 48, 58, .03); }
+  .sess:first-child{border-top:1px solid var(--rule)}
+  .sess .when{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);padding-top:2px;white-space:nowrap}
+  .sess .when .d{display:block;font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;font-size:9.5px;color:var(--ink-3)}
+  .sess .ttl{font-size:13.5px;line-height:1.35}
+  .sess .who{font-size:11.5px;color:var(--ink-2);margin-top:3px}
+  .sess.open .ttl{color:var(--ink-3);font-size:12.5px}
+  .sess.open .who{color:var(--ink-3)}
+  .tag{
+    display:inline-block;font-family:var(--cond);font-size:9px;letter-spacing:.14em;
+    text-transform:uppercase;border:1px solid currentColor;padding:0 4px;
+    border-radius:2px;margin-left:6px;vertical-align:2px;color:var(--fam-capital)
   }
-  li label:active { transform: scale(.995); }
-
-  /* checkbox nativo, vestido: tick em SVG, sem div fingindo ser input */
-  li input[type="checkbox"] {
-    appearance: none;
-    -webkit-appearance: none;
-    position: relative;
-    flex: none;
-    width: 1.55rem;
-    height: 1.55rem;
-    margin: .05rem 0 0;
-    border: 1.5px solid rgba(21, 48, 58, .22);
-    border-radius: .55rem;
-    background: #fff;
-    box-shadow: inset 0 1px 2px rgba(21, 48, 58, .07);
-    cursor: pointer;
-    transition: background .22s ease, border-color .22s ease, box-shadow .22s ease, transform .12s ease;
+  .star{
+    border:0;background:transparent;padding:2px;line-height:1;
+    color:var(--rule);font-size:17px;justify-self:end
   }
-  li input[type="checkbox"]::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    transform: scale(.5);
-    background: center / .95rem no-repeat
-      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.8l4.6 4.6L19 7'/></svg>");
-    transition: opacity .18s ease, transform .22s cubic-bezier(.2, 1.5, .4, 1);
+  .star:hover{color:var(--ink-3)}
+  .star[aria-pressed="true"]{color:#D9A400}
+  mark{background:#FFE9A8;color:inherit;padding:0 1px}
+
+  /* ---------- grid (por horário) view ---------- */
+  .dayblock{margin-top:34px}
+  .dayblock h2{
+    font-family:var(--display);text-transform:uppercase;font-size:20px;margin:0 0 4px;letter-spacing:-.01em
   }
-  li input[type="checkbox"]:checked {
-    background: var(--accent);
-    border-color: var(--accent);
-    box-shadow: 0 4px 10px -4px color-mix(in srgb, var(--accent) 60%, transparent);
+  .dayblock .sub{font-family:var(--cond);text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--ink-3);margin-bottom:12px}
+  .scroller{overflow-x:auto;border:1px solid var(--rule);background:var(--card)}
+  table{border-collapse:collapse;width:100%;min-width:900px}
+  th,td{border-right:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft);vertical-align:top;padding:8px}
+  th{
+    background:#F5F7F6;position:sticky;top:0;font-family:var(--cond);text-transform:uppercase;
+    letter-spacing:.12em;font-size:10px;color:var(--ink-2);text-align:left;font-weight:500;
+    border-bottom:1px solid var(--rule)
   }
-  li input[type="checkbox"]:checked::after { opacity: 1; transform: scale(1); }
-  li input[type="checkbox"]:active { transform: scale(.9); }
+  th.tcol,td.tcol{width:64px;min-width:64px;background:#F5F7F6;font-family:var(--mono);font-size:12px;color:var(--ink)}
+  td.tcol{font-weight:600}
+  .cell{border-left:3px solid var(--c);padding-left:7px}
+  .cell .ct{font-size:12px;line-height:1.3}
+  .cell .cw{font-size:10.5px;color:var(--ink-3);margin-top:2px}
+  .cell .cl{font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;font-size:9px;color:var(--c);margin-bottom:2px}
+  td.empty{background:repeating-linear-gradient(135deg,transparent,transparent 6px,#F3F5F4 6px,#F3F5F4 7px)}
 
-  .txt { display: block; }
-  .name {
-    display: block;
-    font-weight: 500;
-    letter-spacing: -.005em;
-    transition: opacity .25s ease;
+  .empty-state{margin-top:50px;padding:30px;border:1px dashed var(--rule);text-align:center;color:var(--ink-2)}
+  .empty-state b{display:block;font-size:17px;color:var(--ink);margin-bottom:6px}
+
+  footer.notes{
+    margin-top:52px;border-top:1px solid var(--rule);padding-top:18px;
+    font-size:12.5px;color:var(--ink-2);line-height:1.6
   }
-  .note {
-    display: block;
-    font-size: .85rem;
-    line-height: 1.45;
-    opacity: .6;
-    margin-top: .2rem;
-  }
+  footer.notes b{color:var(--ink)}
 
-  li.is-done .name { text-decoration: line-through; text-decoration-thickness: 1.5px; }
-  li.is-done .txt { opacity: .42; }
-
-  :focus-visible { outline: 2.5px solid var(--accent, var(--star)); outline-offset: 3px; }
-
-  /* ---------- petiscos: cota da estadia, não tarefa do dia ---------- */
-
-  .group--treat {
-    --accent: var(--juca);
-    background: linear-gradient(180deg, #FFFBF3, #FFFFFF 72%);
-    border-color: rgba(169, 105, 10, .22);
-    box-shadow: 0 1px 2px rgba(169, 105, 10, .07), 0 16px 34px -22px rgba(169, 105, 10, .45);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .group--treat:hover {
-      box-shadow: 0 2px 5px rgba(169, 105, 10, .09), 0 26px 46px -24px rgba(169, 105, 10, .55);
-    }
-  }
-
-  .treat-left {
-    font: 600 .82rem/1.4 var(--body);
-    color: var(--juca);
-    margin: .1rem 0 0;
-    padding-top: .7rem;
-    box-shadow: 0 -1px 0 rgba(169, 105, 10, .14);
-  }
-  .group--treat.is-spent { --accent: var(--alerta); }
-  .group--treat.is-spent .treat-left { color: var(--alerta); }
-  .group--treat.is-spent .name { text-decoration: line-through; text-decoration-thickness: 1.5px; }
-  .group--treat.is-spent .txt { opacity: .45; }
-
-  .treat { cursor: default; }
-  .treat .txt { flex: 1; }
-  .note b { font-weight: 600; opacity: .95; }
-
-  .count { flex: none; display: flex; align-items: center; gap: .3rem; }
-
-  .count .add {
-    font: 600 1rem var(--body);
-    font-variant-numeric: tabular-nums;
-    color: var(--ink);
-    background: linear-gradient(180deg, #fff, #F2F7F5);
-    border: 1px solid rgba(21, 48, 58, .16);
-    border-radius: .8rem;
-    min-width: 3.6rem;
-    min-height: 2.85rem;
-    cursor: pointer;
-    box-shadow: 0 1px 2px rgba(21, 48, 58, .06), var(--inset);
-    transition: transform .12s ease, box-shadow .2s ease, opacity .2s ease;
-  }
-  .count .add:active { transform: scale(.94); box-shadow: inset 0 2px 4px rgba(21, 48, 58, .12); }
-  .count .add:disabled { opacity: .45; cursor: default; box-shadow: none; transform: none; }
-
-  .count .undo {
-    min-width: 2.6rem;
-    min-height: 2.6rem;
-    font-size: 1.05rem;
-    line-height: 1;
-    color: var(--ink);
-    background: transparent;
-    border: 0;
-    border-radius: .8rem;
-    opacity: .5;
-    cursor: pointer;
-  }
-  .count .undo[hidden] { display: none; }
-
-  footer {
-    text-align: center;
-    font-size: .85rem;
-    opacity: .5;
-    margin-top: 1.8rem;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { animation: none !important; transition: none !important; }
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  @media (max-width:560px){
+    .rhythm-row{flex-wrap:wrap}
+    .slot{flex:1 1 30%}
+    .slot.thin{flex:1 1 30%}
+    .grid{grid-template-columns:1fr}
+    .controls{position:static}
   }
 </style>
 </head>
 <body>
-<main class="page">
 
-  <div class="hero">
-    <svg class="cat" data-pose="0" viewBox="0 0 140 92" role="img" aria-hidden="true">
-      <!-- 0: sentado, alerta -->
-      <g class="pose pose-0" fill="var(--ink)">
-        <path class="tail" d="M84 70 C104 70 108 46 96 40"/>
-        <ellipse cx="62" cy="58" rx="21" ry="19"/>
-        <polygon points="49,22 45,5 61,15"/>
-        <polygon points="75,22 79,5 63,15"/>
-        <circle cx="62" cy="31" r="16"/>
-        <ellipse cx="53" cy="76" rx="7" ry="4"/>
-        <ellipse cx="71" cy="76" rx="7" ry="4"/>
-        <circle class="eye" cx="56" cy="31" r="2.4"/>
-        <circle class="eye" cx="68" cy="31" r="2.4"/>
-      </g>
-      <!-- 1: deitado, relaxando -->
-      <g class="pose pose-1" fill="var(--ink)">
-        <path class="tail" d="M34 68 C16 70 16 52 30 54"/>
-        <ellipse cx="66" cy="62" rx="36" ry="16"/>
-        <polygon points="88,40 85,25 99,33"/>
-        <polygon points="110,40 113,25 100,33"/>
-        <circle cx="99" cy="49" r="15"/>
-        <ellipse cx="82" cy="76" rx="8" ry="4"/>
-        <ellipse cx="100" cy="76" rx="8" ry="4"/>
-        <path class="line" d="M91 49 h5"/>
-        <path class="line" d="M104 49 h5"/>
-      </g>
-      <!-- 2: dormindo -->
-      <g class="pose pose-2" fill="var(--ink)">
-        <path class="tail" d="M98 66 C116 58 104 40 88 48"/>
-        <ellipse cx="66" cy="66" rx="42" ry="15"/>
-        <polygon points="28,50 22,37 38,42"/>
-        <polygon points="48,48 52,35 40,41"/>
-        <circle cx="38" cy="58" r="14"/>
-        <path class="line" d="M31 58 q4 4 8 0"/>
-        <path class="line" d="M43 58 q4 4 8 0"/>
-        <text class="zzz" x="96" y="26">z z Z</text>
-      </g>
-    </svg>
-
-    <h1>Juca &amp; Star</h1>
-    <p class="date" id="date"></p>
-    <div class="rail" id="rail" aria-hidden="true"></div>
-    <p class="progress" id="progress" role="status"></p>
-    <p class="mood" id="mood"></p>
-  </div>
-
-  <section class="group" style="--i: 0">
-    <h2>Os dois</h2>
-    <ul>
-      <li><label><input type="checkbox" data-id="agua"><span class="txt"><span class="name">Trocar a água</span></span></label></li>
-      <li><label><input type="checkbox" data-id="racao"><span class="txt"><span class="name">Colocar ração</span></span></label></li>
-      <li><label><input type="checkbox" data-id="caixinhas"><span class="txt"><span class="name">Limpar as caixinhas</span></span></label></li>
-      <li><label><input type="checkbox" data-id="janelas"><span class="txt"><span class="name">Abrir uma ou duas janelas</span><span class="note">Para ventilar o apartamento.</span></span></label></li>
-      <li><label><input type="checkbox" data-id="vistoria"><span class="txt"><span class="name">Ver se não quebraram nada</span></span></label></li>
-    </ul>
-  </section>
-
-  <section class="group group--treat" style="--i: 1" id="treat-card">
-    <h2>Petiscos — os 4 dias inteiros</h2>
-    <div class="treat">
-      <span class="txt">
-        <span class="name">Treat molhado</span>
-        <span class="note">Só <b>dois no total</b> em toda a estadia, não dois por dia. Cada treat serve os dois gatos: divida no meio, nos potinhos de vidro da lavanderia.</span>
-      </span>
-      <span class="count">
-        <button type="button" class="undo" id="treat-undo" hidden aria-label="Zerar a contagem de treats">↺</button>
-        <button type="button" class="add" id="treat-add"><span id="treat-n">0</span> / 2</button>
-      </span>
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">CentroSul · Florianópolis · SC</p>
+    <h1>Startup Summit<br>2026</h1>
+    <div class="dateline">
+      <span><b>26 · 27 · 28</b> de agosto</span>
+      <span><b>19</b> trilhas e palcos</span>
+      <span><b>124</b> sessões</span>
+      <span><b>10</b> palcos simultâneos</span>
     </div>
-    <p class="treat-left" id="treat-left"></p>
-  </section>
+    <div class="rhythm">
+      <div class="rhythm-label">O dia inteiro cabe em seis blocos — os mesmos nos três dias</div>
+      <div class="rhythm-row">
+        <div class="slot thin"><div class="t">13:00</div><div class="n">Abertura</div></div>
+        <div class="slot"><div class="t">14:00</div><div class="n">Aberturas de trilha</div></div>
+        <div class="slot"><div class="t">14:15</div><div class="n">Bloco 1</div></div>
+        <div class="slot"><div class="t">15:10</div><div class="n">Bloco 2</div></div>
+        <div class="slot"><div class="t">16:05</div><div class="n">Bloco 3</div></div>
+        <div class="slot"><div class="t">17:00</div><div class="n">Bloco 4</div></div>
+        <div class="slot thin"><div class="t">17:55</div><div class="n">Fechamento</div></div>
+      </div>
+    </div>
+  </div>
+</header>
 
-  <section class="group group--juca" style="--i: 2">
-    <h2>Juca</h2>
-    <ul>
-      <li><label><input type="checkbox" data-id="colo"><span class="txt"><span class="name">Dar colo</span><span class="note">Ele pede. Vale a pena.</span></span></label></li>
-    </ul>
-  </section>
+<div class="controls">
+  <div class="wrap">
+    <div class="ctl-row">
+      <span class="ctl-label">Dia</span>
+      <button class="chip day" data-day="all" aria-pressed="true">Todos</button>
+      <button class="chip day" data-day="26" aria-pressed="false">26 qua</button>
+      <button class="chip day" data-day="27" aria-pressed="false">27 qui</button>
+      <button class="chip day" data-day="28" aria-pressed="false">28 sex</button>
+      <span class="spacer"></span>
+      <div class="seg" role="group" aria-label="Modo de visualização">
+        <button id="v-track" aria-pressed="true">Por trilha</button>
+        <button id="v-time" aria-pressed="false">Por horário</button>
+      </div>
+    </div>
+    <div class="ctl-row" id="famrow">
+      <span class="ctl-label">Eixo</span>
+    </div>
+    <div class="ctl-row">
+      <input class="search" id="q" type="search" placeholder="Buscar palestra, tema ou palestrante…" aria-label="Buscar">
+      <button class="mine" id="minebtn" disabled>★ Minha agenda (0)</button>
+      <button class="mine" id="copybtn" disabled>Copiar agenda</button>
+    </div>
+  </div>
+</div>
 
-  <section class="group group--star" style="--i: 3">
-    <h2>Star</h2>
-    <ul>
-      <li><label><input type="checkbox" data-id="chuveiro"><span class="txt"><span class="name">Ligar o chuveiro</span><span class="note">Deixe a porta do box aberta para ela entrar.</span></span></label></li>
-    </ul>
-  </section>
+<main class="wrap" id="view"></main>
 
-  <section class="group group--exit" style="--i: 4">
-    <h2>Antes de sair</h2>
-    <ul>
-      <li><label><input type="checkbox" data-id="janelas-fechar"><span class="txt"><span class="name">Fechar as janelas</span><span class="note">As mesmas que você abriu para ventilar.</span></span></label></li>
-      <li><label><input type="checkbox" data-id="box"><span class="txt"><span class="name">Fechar a porta do box</span><span class="note">Se ficar aberta, o Juca faz bagunça.</span></span></label></li>
-    </ul>
-  </section>
-
-  <footer>As tarefas do dia zeram sozinhas na virada. Os petiscos não — são dois para a estadia inteira. Obrigado! 🐾</footer>
-</main>
+<div class="wrap">
+  <footer class="notes">
+    <b>Como isto foi montado.</b> Cada trilha corresponde a um palco em um dia — é assim que a grade oficial funciona. Onde havia uma sessão de “Abertura da trilha”, o nome é o oficial. Os nomes marcados como <i>inferidos</i> foram deduzidos pelo conteúdo das palestras, porque aqueles palcos não têm abertura nomeada na grade.
+    <br><br>
+    <b>Atenção às datas.</b> A grade de origem traz 26/07, 27/07 e 28/07, mas o evento acontece em <b>agosto</b>. Aqui está corrigido para 26, 27 e 28 de agosto.
+    <br><br>
+    <b>Inglês.</b> Sessões marcadas <span class="tag">EN</span> são apresentadas em inglês; a plenária do dia 28 tem tradução simultânea.
+    <br><br>
+    <b>Minha agenda.</b> As estrelas valem para esta sessão do navegador e somem se você recarregar a página. Use “Copiar agenda” para levar suas escolhas para outro lugar antes de fechar.
+  </footer>
+</div>
 
 <script>
-  const KEY = 'cat-daily';
-  const TREAT_MAX = 2;
-  const ITEMS = ['agua', 'racao', 'caixinhas', 'janelas', 'vistoria', 'colo', 'chuveiro', 'janelas-fechar', 'box'];
+const FAMILIES = {
+  plenaria:{name:'Plenária',           color:'var(--fam-plenaria)'},
+  software:{name:'Software & IA',      color:'var(--fam-software)'},
+  vertical:{name:'Verticais de mercado',color:'var(--fam-vertical)'},
+  capital: {name:'Negócios & Capital', color:'var(--fam-capital)'},
+  gtm:     {name:'GTM, Pessoas & Corporate',color:'var(--fam-gtm)'},
+  seg:     {name:'Segurança',          color:'var(--fam-seg)'},
+  work:    {name:'Workshops & Cases',  color:'var(--fam-work)'}
+};
+const FAM_ORDER = ['plenaria','software','capital','vertical','gtm','seg','work'];
 
-  // Data local, não UTC: toISOString() viraria o dia às 21h no Brasil.
-  const today = () => new Date().toLocaleDateString('sv');
+const TRACKS = [
+  {id:'plenaria', name:'Plenária',                 stage:'Palco 1', fam:'plenaria', note:'Palco principal, sem concorrência de horário. O dia 28 é quase todo em inglês, com tradução simultânea.'},
+  {id:'ia',       name:'Inteligência Artificial',  stage:'Palco 4', fam:'software', note:'Decisões de arquitetura, agentes, LLMs nacionais e regulação. É a trilha mais técnica dos dois primeiros dias.'},
+  {id:'microsaas',name:'MicroSaaS & Vibe Coding',  stage:'Palco 2', fam:'software', note:'Ferramental de desenvolvimento assistido por IA: Replit, Lovable, Claude Code, Codex, Cursor, orquestração de agentes.'},
+  {id:'founder',  name:'Founder Stage',            stage:'Palco 9', fam:'capital',  note:'Cases de escala contados por quem estava lá. Roda nos três dias e migra para VC e saídas no dia 27.'},
+  {id:'ma',       name:'M&A',                      stage:'Palco 7', fam:'capital',  note:'Fusões, aquisições e o que acontece com o software quando a IA entra na conta.'},
+  {id:'intl',     name:'Internacionalização',      stage:'Palcos 4 e 7', fam:'capital', inferred:true, note:'Duas sessões isoladas no dia 28, ambas em inglês: pousar na Europa e vender Santa Catarina para fora.'},
+  {id:'health',   name:'HealthTech',               stage:'Palco 3', fam:'vertical',  note:'Saúde digital, dados de paciente e o teste de realidade da IA clínica. Duas sessões do dia fogem do tema (deeptech e capital global).'},
+  {id:'agtech',   name:'AgTech',                   stage:'Palco 3', fam:'vertical',  note:'Agro global, rastreabilidade e o mapa do agronegócio catarinense.'},
+  {id:'energy',   name:'Energy Tech',              stage:'Palco 5', fam:'vertical',  note:'Novo paradigma da energia, macro tendências e articulação de ecossistema.'},
+  {id:'varejo',   name:'Varejo',                   stage:'Palco 6', fam:'vertical',  note:'Receita previsível, adoção prática de IA no varejo e valor pós-venda.'},
+  {id:'hardware', name:'Hardware & Space',         stage:'Palco 6', fam:'vertical',  note:'Do laboratório ao mercado: ICTs, equipamentos, Sapiens Parque e economia espacial.'},
+  {id:'deeptech', name:'DeepTech',                 stage:'Palco 7', fam:'vertical',  note:'Agro 2035, petróleo, mobilidade e como construir deeptech na era da IA.'},
+  {id:'industria',name:'Indústria & Logística',    stage:'Palco 5', fam:'vertical',  inferred:true, note:'Indústria 5.0, cadeia logística, fomento e o case ArcelorMittal de IA em escala.'},
+  {id:'mkt',      name:'Marketing e Vendas',       stage:'Palco 2', fam:'gtm',       note:'Canais que trazem escala, defesa de orçamento no board e marca como alavanca. Abre com uma sessão sobre orquestrar humanos e agentes.'},
+  {id:'people',   name:'People Tech',              stage:'Palco 6', fam:'gtm',       note:'Preparar times e lideranças para alto crescimento, HR techs e liderança na era da IA.'},
+  {id:'corporate',name:'Inovação Corporativa',     stage:'Palco 5', fam:'gtm',       inferred:true, note:'Cultura de inovação em escala, gestão de APIs e co-criação de produtos com startups.'},
+  {id:'sec',      name:'Security Tech',            stage:'Palco 3', fam:'seg',       note:'Fator humano, segurança como produto e o lado sombrio do vibe coding.'},
+  {id:'workshop', name:'Workshops',                stage:'Palco 10',fam:'work',      inferred:true, note:'Sessões hands-on e institucionais: Replit, Finep Day e product-market fit.'},
+  {id:'palco8',   name:'Cases & Ecossistemas',     stage:'Palco 8', fam:'work',      inferred:true, note:'Palco esparso, com cases de cidade e de empresa: Joinville, Itajaí, Madeira Madeira.'}
+];
 
-  // As tarefas do dia zeram na virada; os treats são 2 para toda a estadia
-  // e por isso atravessam o reset diário.
-  function load(raw, day) {
-    let s = {};
-    try { s = JSON.parse(raw) || {}; } catch (e) { /* estado corrompido: começa limpo */ }
-    const treats = Math.min(TREAT_MAX, Math.max(0, Math.trunc(s.treats) || 0));
-    return { d: day, done: s.d === day && s.done ? s.done : {}, treats };
-  }
+// [dia, hora, palco, trilha, título, palestrantes, flags]  flags: o=abertura, en=inglês
+const S = [
+// ---- 26/08 ----
+[26,'13:45',1,'plenaria','Abertura Startup Summit','Bruno Romano','o'],
+[26,'14:00',1,'plenaria','Tecnologia com propósito: como a IA pode ampliar oportunidades para as pessoas','Claudia Rosa, Luiza Trajano',''],
+[26,'14:00',2,'mkt','Abertura da trilha Marketing e Vendas','Gustavo Stork','o'],
+[26,'14:00',3,'sec','Abertura da trilha Security Tech','Lourenço Tosetto','o'],
+[26,'14:00',4,'ia','Abertura da trilha IA','Heinz Felipe Cavalcante Rahmig','o'],
+[26,'14:00',6,'varejo','Abertura da trilha Varejo','Gabriel Fernandes','o'],
+[26,'14:00',7,'deeptech','Abertura da trilha DeepTech','Matheus Jesus Elvira Silva','o'],
+[26,'14:00',9,'founder','Abertura da trilha Founder Stage','Bianca Gimenez Valente','o'],
+[26,'14:15',2,'mkt','A Startup de 10 Pessoas com Entrega de 100: orquestrando humanos e agentes de IA','Gustavo Stork',''],
+[26,'14:15',3,'sec','Vibe Coding & Vibe Hacking: nunca foi tão fácil criar, nunca foi tão fácil invadir','Pedro Daniel de Paula, Marlon Petry, Georgia Maria Ferro Benetti',''],
+[26,'14:15',4,'ia','De Zero ao Produto: os segredos das startups de IA que deram certo','Arlindo Rodrigues Galvão Filho, Lucas da Silva Assis, Paulo Perez',''],
+[26,'14:15',5,'industria','A Evolução da Gestão de Ativos na Era da Indústria 5.0: conectando dados, sistemas e pessoas','Bruno Alves Cunha',''],
+[26,'14:15',6,'varejo','O jogo mudou: como a tecnologia constrói relacionamentos em busca da receita previsível','Renata Costa, Thiago Barroso, André Menegazzo',''],
+[26,'14:15',7,'deeptech','AgroTech 2035: as tecnologias que vão multiplicar a produção mundial','Diego Kurtz, Fabiane Kuhn',''],
+[26,'14:15',8,'palco8','Escalar sem perder eficiência: os bastidores do crescimento de uma startup','Filipe Garcia, Victor Papi Ramos',''],
+[26,'14:15',9,'founder','O Playbook de Crescimento da Conta Simples: acertos, erros e aprendizados de uma fintech B2B em escala','Ricardo Gottschalk',''],
+[26,'14:15',10,'workshop','Vibe Coding: construa, valide e lance sua startup com Replit','Marcelo Echeverria, Danilo Brizola',''],
+[26,'15:10',1,'plenaria','O triângulo do futuro: inteligência artificial, terras raras e exploração lunar','Sérgio Sacani',''],
+[26,'15:10',2,'mkt','Menos Verba, Mais Tração: a ciência por trás dos canais que realmente trazem escala','Fabio Melo Duran, Marcella Merigo, Thiago Mazeto',''],
+[26,'15:10',3,'sec','Segurança Digital na Era da IA: cultura, capacitação e o fator humano','Antonio Dias Pedroso Junior, Fabio Brodbeck, Erika Zanete',''],
+[26,'15:10',4,'ia','IA com Resultado: como três startups estão mudando saúde e negócios no Brasil','Laura Willers de Souza, Mona Oliveira, Thais Sterenberg',''],
+[26,'15:10',5,'industria','Conectando Ecossistemas: o futuro da cadeia logística na prática','Adilson Silveira, Fabricio Baggio, Suzane Carolyne Gorges',''],
+[26,'15:10',6,'varejo','Uso de IA na Polishop: um olhar prático sobre adoção de IA nas empresas','Mozart Marin, Luiza Maklouf',''],
+[26,'15:10',7,'deeptech','Como a IA está transformando a indústria trilionária do petróleo','Ana Paula Griiettner Fernandes, Raquel Mattos Cavalcanti',''],
+[26,'15:10',9,'founder','Futuro do Software B2B em tempos de IA','Daniele Amaro, Gustavo Pinheiro',''],
+[26,'16:05',1,'plenaria','O Erro no Prompt: o que a IA está mudando na estratégia das empresas enquanto você aprende a ferramenta do momento','Théo Orosco',''],
+[26,'16:05',2,'mkt','Traduza ou Seja Cortado: como defender o orçamento de marketing na mesa do board','Danilo Almeida',''],
+[26,'16:05',3,'sec','Segurança Relacional: o novo modelo para proteger pessoas, empresas e ecossistemas','Taís Fernandes Duarte, Michelly Geraldo, Bruno César',''],
+[26,'16:05',4,'ia','Build, Buy ou API? A decisão de arquitetura que define seu negócio','Rodrigo Akira, Daniel Reginatto',''],
+[26,'16:05',5,'industria','Fomento ágil para as indústrias que querem inovar agora','Fábio Cavalcante',''],
+[26,'16:05',6,'varejo','Como construir produtos que continuam gerando valor depois da venda','Felipe Roman, Dimitrius Comiotto, Gisele Tonello',''],
+[26,'16:05',7,'deeptech','Mobilidade Inteligente: quem vai liderar a próxima década?','Gilberto Peralta, Daniella Abreu',''],
+[26,'16:05',9,'founder','As decisões que mudaram o destino da Uncover','Matheus Torres Guinezi, Franco Zanette, Noah Stern',''],
+[26,'16:05',10,'workshop','Vibe Coding: construa, valide e lance sua startup com Replit','Marcelo Echeverria, Vinicius Lana de Paula',''],
+[26,'16:45',1,'plenaria','Lançamento Inova Startups 6','Marcos Regueira','o'],
+[26,'17:00',1,'plenaria','Posicionamento Estratégico no Instagram: como ser a primeira escolha','Rafael Kiso',''],
+[26,'17:00',2,'mkt','Marca é Alavanca ou Luxo? Como construir reputação que sustenta o crescimento','Larissa Sanches, Marcela Tinte Parise, Antonio Augusto Santos Junior',''],
+[26,'17:00',3,'sec','Quando Segurança Vira Produto: como plataformas constroem confiança','Tatiana Scatena Valle, Tácito Augusto Silva Leite',''],
+[26,'17:00',4,'ia','LLMs Made in Brazil: dá para competir com as big techs, ou é melhor nem tentar?','Marcellus Amadeus, Andrei Golfeto, Felipe Iszlaji',''],
+[26,'17:00',5,'industria','Escalando IA em Gigantes Corporativos: o case ArcelorMittal','Manoel Alves da Costa Júnior',''],
+[26,'17:00',6,'varejo','IA para competir melhor: vender, operar e decidir com mais inteligência','Katherine Sallum',''],
+[26,'17:00',7,'deeptech','Como construir DeepTechs na era da inteligência artificial','Fredy Artur Schaible, Gustavo Zaniboni',''],
+[26,'17:00',9,'founder','Os erros e acertos para levar a Deel de 0 a US$ 17 bi de valuation em 6 anos','Natalia Jimenez',''],
+[26,'17:40',1,'plenaria','Lançamento IBID SC 2030','Fabio Búrigo Zanuzzi, Fabio Pinto','o'],
+[26,'17:55',1,'plenaria','Storytelling que Escala: o ativo invisível das startups que crescem','Ana Paula Renault',''],
+// ---- 27/08 ----
+[27,'13:00',1,'plenaria','Abertura do 2º dia','Bruno Romano','o'],
+[27,'13:15',1,'plenaria','Anúncio das startups premiadas pelo projeto Acelera SC','Fabio Búrigo Zanuzzi, Valdir Cechinel Filho, Rúbia Laidens, Luiza Pedroso','o'],
+[27,'14:00',1,'plenaria','IA em alto crescimento: o primeiro retrato real do Brasil','Edson Rigonatti, Gustavo Brigatto, Felipe Almeida',''],
+[27,'14:00',2,'microsaas','Abertura da trilha MicroSaaS e Vibe Coding','Bruno Okamoto','o'],
+[27,'14:00',3,'health','Abertura da trilha HealthTech','Douglas Pesavento','o'],
+[27,'14:00',4,'ia','Abertura da trilha IA','Heinz Felipe Cavalcante Rahmig','o'],
+[27,'14:00',5,'energy','Abertura da trilha Energy Tech','Giovane Rosa','o'],
+[27,'14:00',6,'hardware','Abertura da trilha Hardware','Rafael Nakandakari','o'],
+[27,'14:00',7,'ma','Abertura da trilha M&A','Rafael Assunção','o'],
+[27,'14:00',9,'founder','Abertura da trilha Founder Stage','Renata Zanuto','o'],
+[27,'14:15',2,'microsaas','Vibe Coding: construindo sua startup até um unicórnio com Replit','Marcelo Echeverria',''],
+[27,'14:15',3,'health','A saúde digital cresceu. E o paciente — e os dados — melhoraram?','Iomani Engelmann',''],
+[27,'14:15',4,'ia','Qual o futuro dos agentes de IA? Técnicas que definirão o futuro','Állan Christoffer Pereira Silva',''],
+[27,'14:15',5,'energy','Novo paradigma da energia: o que se espera das startups','Felipe Maciel Ribeiro, Silla Motta, Giovane Rosa',''],
+[27,'14:15',6,'hardware','Sapiens Parque: Florianópolis como laboratório do mercado global','Eduardo Vieira',''],
+[27,'14:15',7,'ma','M&A nos Tempos da IA: tem comprador, tem capital, tem pressa','Rafael Assunção',''],
+[27,'14:15',9,'founder','Características de founders e empresas que fazem exits relevantes','Alex Anton, Gustavo Tremel Do Valle Pereira, Luciano Camargo',''],
+[27,'14:15',10,'workshop','Finep Day: da ideia ao investimento','Bruno Camargo',''],
+[27,'15:10',1,'plenaria','IA: nem inteligente e nem artificial','Miguel Nicolelis',''],
+[27,'15:10',2,'microsaas','Como construir uma startup AI-First','Lucas Marques Peloso Figueiredo',''],
+[27,'15:10',3,'health','Enquanto startups de software escalam rápido, deeptech aposta décadas antes de lucrar','Maria de Lourdes Magalhães, Betina Giehl Zanetti Ramos, Fernanda Berti',''],
+[27,'15:10',4,'ia','Do Hype à Prática: o que realmente muda quando a IA entra no negócio','Diego Contezini, Lucas Prim, Karina (Kakal) Lima',''],
+[27,'15:10',5,'energy','Ecossistema: como conectar todos os atores para escalar a inovação?','Ricardo Yogui, Maiza Pimenta Goulart',''],
+[27,'15:10',6,'hardware','Da Ciência ao Mercado: quando a ICT se torna elo estratégico da inovação','Levi Pompermayer Machado, Thais Melendez, Igor Zornitta Zanella',''],
+[27,'15:10',7,'ma','Mil startups depois: o que o Cubo Itaú aprendeu com as startups','Paulo Costa, Rafael Assunção',''],
+[27,'15:10',8,'palco8','Por que Joinville virou terreno fértil para inovação?','William Escher, Fabiano Dell Agnolo, Rogers Pereira, Lincoln Rezende',''],
+[27,'15:10',9,'founder','Múltiplos e parâmetros corrigidos: a nova realidade das saídas no Brasil','David Vineyard Steuer, Luiz Guilherme Arakaki, Marcelo Hoffmann',''],
+[27,'16:05',1,'plenaria','O impacto da IA na experiência dentro dos aplicativos','Isabella Piratininga',''],
+[27,'16:05',2,'microsaas','Criando startups 10x mais rápidas com IA e Lovable','Alexandre Messina',''],
+[27,'16:05',3,'health','Follow the Money: onde o capital dos fundos globais está indo no momento','Rafael Barbosa',''],
+[27,'16:05',4,'ia','Além do Texto: qual tipo de IA está gerando mais valor hoje?','Elze Pinheiro Lima Neto, Paulo Pelaez, André Dantas',''],
+[27,'16:05',5,'energy','Desenvolvimento de ferramentas para inovação','Giovane Rosa, Wilian Zanatta, Augusto Chierice Venerando da Silva',''],
+[27,'16:05',6,'hardware','Dos primeiros equipamentos a 11 mil laboratórios: como construir um gigante da saúde','Marcos Albuquerque Buson, Tobias Thabet Martins',''],
+[27,'16:05',7,'ma','Ecossistema ou morte: quem ganha e quem perde no jogo da IA em software','Alex Anton',''],
+[27,'16:05',8,'palco8','Case Itajaí: construindo a cidade da nova economia','Rodrigo Bonfanti, Robison José Coelho, Luiz Henrique Cabral',''],
+[27,'16:05',9,'founder','O que os VCs estão olhando em 2026','Rodrigo Baer, José Pedro Cacheado, Geraldo Melzer',''],
+[27,'16:05',10,'workshop','Como atingir product-market fit na era da IA','Filipe Garcia',''],
+[27,'17:00',1,'plenaria','Do zero ao milhão','Kondzilla (Konrad Dantas)',''],
+[27,'17:00',2,'microsaas','A empresa 10x: como vender mais, operar melhor e ganhar tempo com IA','Alan Wilckay, Matheus da Silva Cardozo',''],
+[27,'17:00',3,'health','IA na Saúde: revolução ou ilusão?','João Vitor Innecco Arêas, Walmoli Gerber Júnior, Rogério Pires',''],
+[27,'17:00',4,'ia','Regulação de IA no Brasil: já sabe como irá afetar a sua startup?','Anderson da Silva Soares, Fabro Steibel, Umberto Mancebo de Araújo Filho',''],
+[27,'17:00',5,'energy','Macro tendências no mercado de energia','Ricardo Grassman, Caroline Luciane Broering Dutra',''],
+[27,'17:00',6,'hardware','Space Economy: o mercado trilionário acima das nuvens. Por onde começar?','Viviana Camacho De Angulo, Renato Simão',''],
+[27,'17:00',7,'ma','A ContaAzul que virou um deal de R$ 2 bi','Vinicius Roveda, Anderson Wustro',''],
+[27,'17:00',9,'founder','Como a IA está destravando novos mercados','Anderson Thees, Renata Zanuto, Gabriel Alves',''],
+[27,'17:55',1,'plenaria','A evolução da IA generativa para a IA agêntica e o que isso muda na prática para startups','Marcel Silva',''],
+// ---- 28/08 ----
+[28,'13:00',1,'plenaria','Abertura do 3º dia','Bruno Romano','o'],
+[28,'13:15',1,'plenaria','Pitch dos finalistas do Prêmio Sebrae Startups','Silvia Carvalho, Paulo Puppin Zandonadi','o'],
+[28,'14:00',1,'plenaria','The Near Future of Business with AI Agents','Neil Redding','en'],
+[28,'14:00',2,'microsaas','Abertura da trilha MicroSaaS e Vibe Coding','Bruno Okamoto','o'],
+[28,'14:00',3,'agtech','Abertura da trilha AgTech','Valder Lemes Zacarkim','o'],
+[28,'14:00',6,'people','Abertura da trilha People Tech','Carolina Pizolati Farah','o'],
+[28,'14:00',9,'founder','Abertura da trilha Founder Stage','Fernanda Garcia','o'],
+[28,'14:15',2,'microsaas','Do zero ao PMF: como escalei um SaaS B2C para 60 mil usuários','Sabrine Matos',''],
+[28,'14:15',3,'agtech','Da Fazenda ao Mundo: offshore, stablecoins e o novo agro global','Valder Lemes Zacarkim, Diego Coelho, Matheus Scremin Santos',''],
+[28,'14:15',5,'corporate','Inovação em escala: práticas culturais que aceleram a transformação em grandes corporações','Maria Rigatto',''],
+[28,'14:15',6,'people','Como preparar times e lideranças para suportar o alto crescimento','Alejandra Nadruz, Carlos Eduardo Monguilhott, Carolina Pizolati Farah',''],
+[28,'14:15',8,'palco8','Case Madeira Madeira','Alexandre Souza, Sabrina Rocha, Fabio Búrigo Zanuzzi',''],
+[28,'14:15',9,'founder','GTM AI: como a inteligência artificial está redefinindo o crescimento das empresas de tecnologia','Giovanni Barbosa Salvador, Filipe Garcia',''],
+[28,'15:10',1,'plenaria','Vibe Coding for Startups: The New Stack from Idea to Launch','Marcelo Echeverria, Gio Mangoni, David Rosenberg','en'],
+[28,'15:10',2,'microsaas','3 lições que aprendi após faturar R$ 30 mi com marketing digital (e como plugar na sua startup)','Renato Asse',''],
+[28,'15:10',3,'agtech','Os desafios e impactos da IA no agronegócio','Xisto Alves de Souza Junior, Aline Sordili',''],
+[28,'15:10',5,'corporate','Inovação e conexão: a gestão de APIs da Fundação Elos em parceria com a Fluid','Tulio Vinícius Duarte Christofoletti, Rafael Judar Vicchini, Angela Schwartz',''],
+[28,'15:10',6,'people','Founder Mode Reset: liderando o crescimento da sua empresa','Ana Carolina Vianna de Rezende',''],
+[28,'15:10',9,'founder','Da Experimentação à Escala: construindo uma plataforma enterprise de inteligência artificial','Amanda Souza Machado',''],
+[28,'16:05',1,'plenaria','The Innovation Race: What the US and China Are Getting Right — And What Brazil Can Learn','Leandro Piazza, Bret Waters, Yuanyuan Li','en'],
+[28,'16:05',2,'microsaas','Claude Code, Codex ou Cursor? Como não construir sua startup em terreno alugado','Vinicius Lana de Paula',''],
+[28,'16:05',3,'agtech','Mapa do Agronegócio e Radar AgTech de Santa Catarina','Mariana Guedes, Juliane Blianski',''],
+[28,'16:05',6,'people','Como HR techs estão ampliando a geração de valor dos times de Gente nas grandes empresas','Rafael de Oliveira Lourenço, Andreia Fachinello, Adriano de Carli',''],
+[28,'16:05',7,'intl','Santa Catarina meets the World: why your startup is what the world wants!','Peter Hawkins','en'],
+[28,'16:05',9,'founder','Infraestrutura financeira como base para inovação','Douglas Storf',''],
+[28,'17:00',2,'microsaas','Fazer, contratar, orquestrar agentes: a terceira era dos founders','Bruno Okamoto',''],
+[28,'17:00',3,'agtech','Agro Transparente: tecnologia, dados e rastreabilidade na nova economia rural','Luis Roloff, Farlla Cristina Gomes Vieira',''],
+[28,'17:00',4,'intl','Europe as a Softlanding Platform: innovation, industry and startup growth','André Faria, Ricardo Vilella, Urbano Murillo Garcia, Vinícius Lages','en'],
+[28,'17:00',5,'corporate','Além do Piloto: como co-criar produtos comerciais com startups','Nina Rosa Cruz Gerges, José Eduardo Cardoso Mendes, Artemis Papanika',''],
+[28,'17:00',6,'people','Liderança na era da IA: o que muda para CEOs e RHs','Marcelo de Freitas Nóbrega',''],
+[28,'17:00',9,'founder','RevOps e engenharia de valor: novas receitas x base de clientes','Felipe Coelho',''],
+[28,'17:40',1,'plenaria','Prêmio Sebrae Startups: anúncio do TOP 3','Fabio Búrigo Zanuzzi, Bruno Quick','o'],
+[28,'17:55',1,'plenaria','Simple Wins','Uri Levine','en']
+];
 
-  const bump = t => Math.min(TREAT_MAX, t + 1);
+const SESSIONS = S.map((r,i)=>({
+  key:i, day:r[0], time:r[1], stage:r[2], track:r[3],
+  title:r[4], who:r[5], open:r[6].includes('o'), en:r[6].includes('en')
+}));
 
-  function readStore() {
-    try { return localStorage.getItem(KEY); } catch (e) { return null; }
-  }
+const TRACK_BY_ID = Object.fromEntries(TRACKS.map(t=>[t.id,t]));
+const DAY_LABEL = {26:'26 qua',27:'27 qui',28:'28 sex'};
+const DAY_LONG  = {26:'Quarta, 26 de agosto',27:'Quinta, 27 de agosto',28:'Sexta, 28 de agosto'};
+const TIME_ORDER = ['13:00','13:15','13:45','14:00','14:15','15:10','16:05','16:45','17:00','17:40','17:55'];
 
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* modo privado: só não persiste */ }
-  }
+const state = { day:'all', fams:new Set(), q:'', view:'track', mine:new Set(), onlyMine:false };
 
-  let state = load(readStore(), today());
+/* ---------- family filter chips ---------- */
+const famrow = document.getElementById('famrow');
+FAM_ORDER.forEach(id=>{
+  const f = FAMILIES[id];
+  const b = document.createElement('button');
+  b.className='chip fam'; b.dataset.fam=id; b.setAttribute('aria-pressed','false');
+  b.style.setProperty('--c', f.color);
+  b.innerHTML = '<span class="dot"></span>'+f.name;
+  b.onclick = ()=>{
+    state.fams.has(id) ? state.fams.delete(id) : state.fams.add(id);
+    b.setAttribute('aria-pressed', state.fams.has(id));
+    render();
+  };
+  famrow.appendChild(b);
+});
 
-  const boxes = [...document.querySelectorAll('input[data-id]')];
-  const el = id => document.getElementById(id);
-
-  const ticks = ITEMS.map(() => el('rail').appendChild(document.createElement('i')));
-
-  function render() {
-    for (const box of boxes) {
-      box.checked = !!state.done[box.dataset.id];
-      box.closest('li').classList.toggle('is-done', box.checked);
-    }
-
-    const restam = TREAT_MAX - state.treats;
-    el('treat-n').textContent = state.treats;
-    el('treat-add').disabled = restam === 0;
-    el('treat-undo').hidden = state.treats === 0;
-    el('treat-card').classList.toggle('is-spent', restam === 0);
-    el('treat-left').textContent = restam === 0
-      ? 'Os dois treats já foram. Nenhum a mais até o fim da estadia.'
-      : restam === 1
-        ? 'Resta 1 treat para o restante da estadia.'
-        : 'Nenhum treat dado ainda. Você tem 2 para todos os dias.';
-
-    const done = ITEMS.filter(id => !!state.done[id]).length;
-    const left = ITEMS.length - done;
-
-    ticks.forEach((t, i) => t.classList.toggle('on', i < done));
-
-    el('progress').innerHTML = left === 0
-      ? 'Tudo feito.'
-      : `Faltam <b>${left}</b> de <b>${ITEMS.length}</b>`;
-
-    const pose = left === 0 ? 2 : done >= ITEMS.length / 2 ? 1 : 0;
-    document.querySelector('.cat').dataset.pose = pose;
-    el('mood').textContent = ['O Juca ainda está te olhando.', 'Já dá para relaxar um pouco.', 'Os dois dormindo.'][pose];
-  }
-
-  for (const box of boxes) {
-    box.addEventListener('change', () => {
-      state.done[box.dataset.id] = box.checked;
-      save();
-      render();
-    });
-  }
-
-  el('treat-add').addEventListener('click', () => { state.treats = bump(state.treats); save(); render(); });
-  el('treat-undo').addEventListener('click', () => { state.treats = 0; save(); render(); });
-
-  // Aba aberta durante a virada do dia: recarrega o estado ao voltar para ela.
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && state.d !== today()) {
-      state = load(readStore(), today());
-      render();
-    }
-  });
-
-  el('date').textContent = new Date()
-    .toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })
-    .replace(/^./, c => c.toUpperCase());
-
+document.querySelectorAll('.chip.day').forEach(b=>{
+  b.onclick = ()=>{
+    state.day = b.dataset.day;
+    document.querySelectorAll('.chip.day').forEach(o=>o.setAttribute('aria-pressed', o===b));
+    render();
+  };
+});
+document.getElementById('v-track').onclick = ()=>setView('track');
+document.getElementById('v-time').onclick  = ()=>setView('time');
+function setView(v){
+  state.view=v;
+  document.getElementById('v-track').setAttribute('aria-pressed', v==='track');
+  document.getElementById('v-time').setAttribute('aria-pressed', v==='time');
   render();
+}
+document.getElementById('q').oninput = e=>{ state.q = e.target.value.trim().toLowerCase(); render(); };
+document.getElementById('minebtn').onclick = ()=>{ state.onlyMine=!state.onlyMine; render(); };
+document.getElementById('copybtn').onclick = copyAgenda;
 
-  if (location.search.includes('selftest')) {
-    const velho = '{"d":"2026-07-23","done":{"agua":true},"treats":1}';
-    console.assert(load(velho, '2026-07-24').done.agua === undefined, 'reset diário deve desmarcar os itens do dia');
-    console.assert(load(velho, '2026-07-24').treats === 1, 'treats valem para a estadia: NÃO zeram na virada do dia');
-    console.assert(load('{"d":"2026-07-24","done":{"agua":true},"treats":1}', '2026-07-24').done.agua === true, 'mesmo dia deve preservar as marcações');
-    console.assert(load('lixo', '2026-07-24').treats === 0, 'estado corrompido deve começar limpo');
-    console.assert(load('{"treats":9}', '2026-07-24').treats === TREAT_MAX, 'treats salvo acima do teto deve ser limitado a 2');
-    console.assert(bump(bump(bump(0))) === TREAT_MAX, 'treat deve travar em 2');
-    console.log('selftest ok');
+/* ---------- filtering ---------- */
+function norm(s){ return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }
+function matches(s){
+  if(state.day!=='all' && s.day!==Number(state.day)) return false;
+  const fam = TRACK_BY_ID[s.track].fam;
+  if(state.fams.size && !state.fams.has(fam)) return false;
+  if(state.onlyMine && !state.mine.has(s.key)) return false;
+  if(state.q){
+    const hay = norm(s.title+' '+s.who+' '+TRACK_BY_ID[s.track].name+' Palco '+s.stage);
+    if(!hay.includes(norm(state.q))) return false;
   }
+  return true;
+}
+function hl(text){
+  if(!state.q) return esc(text);
+  const i = norm(text).indexOf(norm(state.q));
+  if(i<0) return esc(text);
+  const n = state.q.length;
+  return esc(text.slice(0,i))+'<mark>'+esc(text.slice(i,i+n))+'</mark>'+esc(text.slice(i+n));
+}
+function esc(s){ return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* ---------- render ---------- */
+const view = document.getElementById('view');
+function render(){
+  const btn = document.getElementById('minebtn');
+  btn.textContent = '★ Minha agenda ('+state.mine.size+')';
+  btn.disabled = state.mine.size===0 && !state.onlyMine;
+  btn.setAttribute('aria-pressed', state.onlyMine);
+  btn.style.background = state.onlyMine ? 'var(--accent)' : 'transparent';
+  btn.style.color = state.onlyMine ? '#fff' : 'var(--accent)';
+  document.getElementById('copybtn').disabled = state.mine.size===0;
+
+  const list = SESSIONS.filter(matches);
+  if(!list.length){
+    view.innerHTML = '<div class="empty-state"><b>Nada aqui com esses filtros.</b>Tire um eixo, mude o dia ou limpe a busca para ver a grade de novo.</div>';
+    return;
+  }
+  view.innerHTML = state.view==='track' ? renderTracks(list) : renderTime(list);
+  view.querySelectorAll('.star').forEach(b=>{
+    b.onclick = ()=>{
+      const k = Number(b.dataset.k);
+      state.mine.has(k) ? state.mine.delete(k) : state.mine.add(k);
+      render();
+    };
+  });
+}
+
+function renderTracks(list){
+  let out = '';
+  FAM_ORDER.forEach(famId=>{
+    const tracks = TRACKS.filter(t=>t.fam===famId && list.some(s=>s.track===t.id));
+    if(!tracks.length) return;
+    const f = FAMILIES[famId];
+    const n = list.filter(s=>TRACK_BY_ID[s.track].fam===famId).length;
+    out += '<section class="famgroup" style="--c:'+f.color+'">'
+        +  '<div class="famhead"><span class="bar"></span><h2>'+f.name+'</h2>'
+        +  '<span class="count">'+tracks.length+' trilha'+(tracks.length>1?'s':'')+' · '+n+' sessões</span></div>'
+        +  '<div class="grid">';
+    tracks.forEach(t=>{
+      const ss = list.filter(s=>s.track===t.id)
+        .sort((a,b)=> a.day-b.day || TIME_ORDER.indexOf(a.time)-TIME_ORDER.indexOf(b.time));
+      const days = [...new Set(ss.map(s=>s.day))].map(d=>DAY_LABEL[d]).join(' · ');
+      out += '<article class="track" style="--c:'+f.color+'">'
+          +  '<div class="meta">'+esc(t.stage)+' &nbsp;•&nbsp; '+days+' &nbsp;•&nbsp; '+ss.length+' sessões</div>'
+          +  '<h3>'+hl(t.name)+'</h3>'
+          +  (t.note?'<p class="note">'+esc(t.note)+'</p>':'')
+          +  (t.inferred?'<p class="inferred">Nome inferido pelo conteúdo — este palco não tem abertura nomeada na grade.</p>':'')
+          +  '<ul class="sessions">';
+      ss.forEach(s=>{
+        out += '<li class="sess'+(s.open?' open':'')+'">'
+            +  '<span class="when">'+s.time+'<span class="d">'+DAY_LABEL[s.day]+'</span></span>'
+            +  '<span><span class="ttl">'+hl(s.title)+(s.en?'<span class="tag">EN</span>':'')+'</span>'
+            +  '<span class="who">'+hl(s.who)+'</span></span>'
+            +  '<button class="star" data-k="'+s.key+'" aria-pressed="'+state.mine.has(s.key)+'" '
+            +  'aria-label="Adicionar à minha agenda" title="Minha agenda">'+(state.mine.has(s.key)?'★':'☆')+'</button>'
+            +  '</li>';
+      });
+      out += '</ul></article>';
+    });
+    out += '</div></section>';
+  });
+  return out;
+}
+
+function renderTime(list){
+  let out = '';
+  [26,27,28].forEach(day=>{
+    const ds = list.filter(s=>s.day===day);
+    if(!ds.length) return;
+    const stages = [...new Set(ds.map(s=>s.stage))].sort((a,b)=>a-b);
+    const times  = TIME_ORDER.filter(t=>ds.some(s=>s.time===t));
+    out += '<section class="dayblock"><h2>'+DAY_LONG[day]+'</h2>'
+        +  '<p class="sub">'+ds.length+' sessões · '+stages.length+' palcos</p>'
+        +  '<div class="scroller"><table><thead><tr><th class="tcol">Hora</th>';
+    stages.forEach(st=>{
+      const names = [...new Set(ds.filter(s=>s.stage===st).map(s=>TRACK_BY_ID[s.track].name))];
+      out += '<th>Palco '+st+'<br><span style="color:#8B9AA2">'+esc(names.join(' / '))+'</span></th>';
+    });
+    out += '</tr></thead><tbody>';
+    times.forEach(t=>{
+      out += '<tr><td class="tcol">'+t+'</td>';
+      stages.forEach(st=>{
+        const s = ds.find(x=>x.time===t && x.stage===st);
+        if(!s){ out += '<td class="empty"></td>'; return; }
+        const c = FAMILIES[TRACK_BY_ID[s.track].fam].color;
+        out += '<td><div class="cell" style="--c:'+c+'">'
+            +  '<div class="cl">'+esc(TRACK_BY_ID[s.track].name)+'</div>'
+            +  '<div class="ct">'+hl(s.title)+(s.en?'<span class="tag">EN</span>':'')+'</div>'
+            +  '<div class="cw">'+esc(s.who)+'</div></div></td>';
+      });
+      out += '</tr>';
+    });
+    out += '</tbody></table></div></section>';
+  });
+  return out;
+}
+
+function copyAgenda(){
+  const picks = SESSIONS.filter(s=>state.mine.has(s.key))
+    .sort((a,b)=> a.day-b.day || TIME_ORDER.indexOf(a.time)-TIME_ORDER.indexOf(b.time));
+  let txt = 'Minha agenda — Startup Summit 2026\n\n';
+  let cur = null;
+  picks.forEach(s=>{
+    if(s.day!==cur){ cur=s.day; txt += DAY_LONG[s.day].toUpperCase()+'\n'; }
+    txt += s.time+'  Palco '+s.stage+' · '+TRACK_BY_ID[s.track].name+'\n'
+        +  '       '+s.title+'\n       '+s.who+'\n';
+  });
+  const btn = document.getElementById('copybtn');
+  const done = ()=>{ btn.textContent='Copiado'; setTimeout(()=>btn.textContent='Copiar agenda',1600); };
+  if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(done).catch(fallback); }
+  else fallback();
+  function fallback(){
+    const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta);
+    ta.select(); try{document.execCommand('copy');done();}catch(e){} ta.remove();
+  }
+}
+
+render();
 </script>
 </body>
 </html>

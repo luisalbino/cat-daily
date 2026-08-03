@@ -1,11 +1,11 @@
-# cat-daily
+# startup-summit-2026
 
-Checklist dos cuidados do Juca e da Star, para a cuidadora abrir no celular.
+Programação do Startup Summit 2026 (Florianópolis, 26–28 de agosto) organizada por trilha e por horário.
 
-**Página:** https://luisalbino.github.io/cat-daily/
+**Página:** https://luisalbino.github.io/startup-summit-2026/
 
 - Um único `index.html` — HTML, CSS e JS inline. Sem build, sem dependência.
-- 8 tarefas do dia: ficam no `localStorage` do navegador e zeram sozinhas na virada do dia.
-- Petiscos: **2 no total para a estadia inteira** (não por dia) — o contador atravessa o reset diário de propósito. Cada treat serve os dois gatos, dividido no meio.
-- Para mudar a lista: edite os `<li>` em `index.html` e acrescente o `data-id` novo no array `ITEMS` do `<script>`.
-- Autoteste da lógica de reset, da cota de treats e do estado corrompido: abra `index.html?selftest` e veja o console.
+- Duas visões: **por trilha** (cards agrupados por eixo temático) e **por horário** (tabela dia × palco).
+- Filtros de dia, eixo e busca por título/palestrante; "Minha agenda" com estrelas, só na sessão do navegador (não persiste).
+- Para mudar a grade: edite o array `S` no `<script>` — cada linha é `[dia, hora, palco, trilha, título, palestrantes, flags]`, com `flags` sendo `o` (abertura de trilha) ou `en` (sessão em inglês). As trilhas ficam em `TRACKS` e os eixos em `FAMILIES`.
+- As datas do material de origem vinham como 26/07–28/07; aqui estão corrigidas para agosto.
